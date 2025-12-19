@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Curso de C - Uniones y Enumeraciones</title>
+<meta name="description" content="Curso de C - Uniones y Enumeraciones">
+<meta name="keywords" content="Programación, Curso de C, C, Uniones, Enumeraciones">
+<meta name="author" content="Gorka Urrutia">
+<link rel="stylesheet" href="cursoc15.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<h1>Uniones y Enumeraciones</h1>
+
+<p class="barranavegaciontop">
+<a href="cursoc14.html">[Anterior]</a> 
+<a href="cursoc16.html">[Siguiente]</a> 
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<h2>Contenido</h2>
+<ul>
+<li><a href="#uniones" class="enlace">Uniones</a></li>
+<li><a href="#enumeraciones" class="enlace">Enumeraciones</a></li>
+<li><a href="#ejercicios" class="enlace">Ejercicios</a></li>
+</ul>
+
+<a name="uniones"></a>
+<h2>Uniones</h2>
+<p>Las uniones son similares a las estructuras, pero todos sus miembros comparten el mismo espacio de memoria. La unión ocupa el tamaño del miembro más grande.</p>
+
+<div class="ejemplo">
+<pre>
+union _persona {
+    char nombre[10];
+    char inicial;
+};
+</pre>
+</div>
+
+<p>Ejemplo de uso:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+union _persona {
+    char nombre[10];
+    char inicial;
+} pers;
+
+int main() {
+    printf("Escribe tu nombre: ");
+    gets(pers.nombre);  /* reemplazar por fgets(pers.nombre, 10, stdin); para mayor seguridad */
+    printf("\nTu nombre es: %s\n", pers.nombre);
+    printf("Tu inicial es: %c\n", pers.inicial);
+
+    /* Cambiamos la inicial */
+    pers.inicial = 'Z';
+    printf("\nAhora tu nombre es: %s\n", pers.nombre);
+    printf("y tu inicial es: %c\n", pers.inicial);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Resultado esperado:</p>
+
+<div class="ejemplo">
+<pre>
+Escribe tu nombre: gorka
+
+Tu nombre es: gorka
+Tu inicial es: g
+
+Ahora tu nombre es: Zorka
+y tu inicial es: Z
+</pre>
+</div>
+
+<p>Con las uniones, al modificar un miembro también podemos modificar el valor de otro que comparta la misma memoria.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="enumeraciones"></a>
+<h2>Enumeraciones</h2>
+
+<p>En lugar de <em>#define</em>, podemos usar <code>enum</code> para definir constantes con nombre:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define primero 1
+#define segundo 2
+#define tercero 3
+#define cuarto  4
+#define quinto  5
+
+int main() {
+    int posicion = segundo;
+    printf("posicion = %i\n", posicion);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Con <code>enum</code>:</p>
+
+<div class="ejemplo">
+<pre>
+enum { primero=1, segundo, tercero, cuarto, quinto } posicion;
+
+int main() {
+    posicion = segundo;
+    printf("posicion = %i\n", posicion);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si no se asignan valores, el primer elemento vale 0, el siguiente 1, etc. Podemos asignar valores intermedios:</p>
+
+<div class="ejemplo">
+<pre>
+enum { primero=1, segundo, quinto=5, sexto, septimo };
+/* Valores: primero=1, segundo=2, quinto=5, sexto=6, septimo=7 */
+</pre>
+</div>
+
+<p>No se puede imprimir el nombre de la constante directamente, solo su valor numérico.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+enum { primero=1, segundo, tercero, cuarto, quinto } posicion;
+
+int main() {
+    printf("posicion = %i\n", segundo);  /* correcto */
+    /* printf("posicion = %s\n", segundo); sería incorrecto */
+    return 0;
+}
+</pre>
+<div class="comprobado">Ejemplo de error</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="ejercicios"></a>
+<h2>Ejercicios</h2>
+
+<p><strong><u>Ejercicio:</u></strong> Crear un programa que use una unión para guardar el nombre y la inicial de un amigo, luego mostrar ambos.</p>
+
+<p><strong>Solución:</strong></p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+union amigo {
+    char nombre[20];
+    char inicial;
+} a;
+
+int main() {
+    printf("Escribe el nombre: ");
+    gets(a.nombre);  /* usar fgets(a.nombre, 20, stdin) para seguridad */
+    printf("Nombre completo: %s\n", a.nombre);
+    printf("Inicial: %c\n", a.inicial);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p align="center"><a href="#arriba" class="volver">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+<a href="cursoc14.html">[Anterior]</a> 
+<a href="cursoc16.html">[Siguiente]</a> 
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</body>
+</html>

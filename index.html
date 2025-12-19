@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Curso de C — Hacker Edition (Advanced)</title>
+<style>
+  /* -------------------------
+     RESET & GLOBAL
+  ------------------------- */
+  :root{
+    --accent-dark: #00ff9f;
+    --accent-neon: #ff00d0;
+    --bg-dark: #000;
+    --glass: rgba(0,0,0,0.55);
+    --glass-2: rgba(10,10,10,0.75);
+  }
+  *{box-sizing:border-box; margin:0; padding:0}
+  html,body{height:100%}
+  body{
+    font-family: "Lucida Console", "Courier New", monospace;
+    background: radial-gradient(ellipse at top left, #00110b 0%, #000000 40%), #000;
+    color: var(--accent-dark);
+    overflow:hidden;
+  }
+
+  /* -------------------------
+     MATRIX RAIN (canvas)
+  ------------------------- */
+  #matrix {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  /* -------------------------
+     BIOS SPLASH (overlay)
+  ------------------------- */
+  #bios {
+    position:fixed;
+    inset:0;
+    background: linear-gradient(180deg, #001 0%, #000 80%);
+    z-index:40;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    color: #88ffb3;
+    text-shadow:0 0 8px #88ffb3;
+    font-family: "Courier New", monospace;
+    letter-spacing: 1px;
+  }
+  .bios-box{
+    width:min(880px,94%);
+    padding:24px;
+    border:2px solid rgba(136,255,179,0.12);
+    background: linear-gradient(180deg, rgba(0,0,0,0.4), rgba(0,0,0,0.6));
+    box-shadow: 0 0 40px rgba(0,255,158,0.06), inset 0 0 12px rgba(0,0,0,0.6);
+    border-radius:8px;
+  }
+  .bios-lines{ white-space:pre; font-size:14px; line-height:1.45; }
+  .bios-small{ color:#66ffaa; opacity:0.9; font-size:13px; margin-top:12px; }
+
+  /* -------------------------
+     LAYOUT PRINCIPAL
+  ------------------------- */
+  .app {
+    position:relative;
+    z-index:10;
+    display:flex;
+    height:100vh;
+    align-items:flex-start;
+    gap:20px;
+    padding:28px;
+  }
+
+  /* SIDEBAR MENU neon */
+  .sidebar{
+    width:320px;
+    max-width:36%;
+    min-width:260px;
+    height:calc(100vh - 56px);
+    border-radius:12px;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.55), rgba(10,10,10,0.66));
+    border:1px solid rgba(0,255,159,0.06);
+    box-shadow: 0 6px 40px rgba(0,255,159,0.02);
+    backdrop-filter: blur(6px);
+    overflow:auto;
+  }
+
+  .logo {
+    font-size:14px;
+    color:var(--accent-dark);
+    display:flex;
+    gap:12px;
+    align-items:center;
+    margin-bottom:12px;
+  }
+  .logo .dot{
+    width:12px;height:12px;border-radius:50%;
+    box-shadow: 0 0 20px var(--accent-dark);
+    background: linear-gradient(90deg,#00ff9f,#00ffc6);
+    border:1px solid rgba(255,255,255,0.06);
+  }
+
+  .mode-toggle {
+    display:flex;
+    gap:8px;
+    margin-bottom:14px;
+  }
+  .btn {
+    cursor:pointer;
+    border: 1px solid rgba(255,255,255,0.06);
+    padding:8px 10px;
+    border-radius:8px;
+    background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+    box-shadow: 0 0 14px rgba(0,0,0,0.6), inset 0 -2px 6px rgba(255,255,255,0.02);
+    color:var(--accent-dark);
+    font-weight:700;
+    font-size:13px;
+    text-align:center;
+  }
+  .btn.neon { color:var(--accent-neon); box-shadow: 0 0 14px rgba(255,0,208,0.06); border-color: rgba(255,0,208,0.08); }
+  .btn:active{ transform:translateY(1px) }
+
+  nav .menu-item{
+    margin:12px 0;
+    padding:10px;
+    border-left:3px solid rgba(0,255,159,0.06);
+    transition:all .18s ease;
+    font-size:14px;
+    color:var(--accent-dark);
+    text-decoration:none;
+    display:block;
+  }
+  nav .menu-item:hover{
+    padding-left:18px;
+    border-left:8px solid rgba(0,255,159,0.2);
+    background: rgba(0,255,159,0.02);
+    text-shadow:0 0 12px rgba(0,255,159,0.06);
+  }
+
+  /* -------------------------
+     MAIN CONTENT / TERMINAL
+  ------------------------- */
+  .main {
+    flex:1;
+    height:calc(100vh - 56px);
+    display:flex;
+    flex-direction:column;
+    gap:16px;
+  }
+
+  .panel {
+    border-radius:12px;
+    padding:18px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.45), rgba(10,10,10,0.6));
+    border:1px solid rgba(0,255,159,0.05);
+    box-shadow: 0 8px 40px rgba(0,0,0,0.6);
+    overflow:auto;
+  }
+
+  .terminal {
+    height:100%;
+    min-height:380px;
+    padding:18px;
+    color:var(--accent-dark);
+    font-size:15px;
+    line-height:1.5;
+    white-space:pre-wrap;
+    border-radius:10px;
+    background: linear-gradient(180deg, rgba(0,0,0,0.2), rgba(0,0,0,0.35));
+    border: 1px dashed rgba(0,255,159,0.06);
+    position:relative;
+    box-shadow: 0 0 20px rgba(0,255,159,0.02) inset;
+  }
+
+  .type-line { display:inline; }
+  .cursor {
+    display:inline-block;
+    width:9px;
+    height:18px;
+    margin-left:4px;
+    background:var(--accent-dark);
+    vertical-align:bottom;
+    animation: blink 1s steps(2, start) infinite;
+    box-shadow: 0 0 8px var(--accent-dark);
+  }
+  @keyframes blink {
+    0%,49% { opacity:1 }
+    50%,100% { opacity:0 }
+  }
+
+  /* -------------------------
+     GLITCH HEADLINE
+  ------------------------- */
+  .glitch {
+    font-size:22px;
+    position:relative;
+    display:inline-block;
+    padding:6px 12px;
+    margin-bottom:12px;
+    color:var(--accent-dark);
+    text-transform:uppercase;
+  }
+  .glitch::before, .glitch::after{
+    content:attr(data-text);
+    position:absolute;
+    left:0; top:0;
+    width:100%;
+    clip:rect(0,9999px,0,0);
+  }
+  .glitch::before{
+    left:2px; text-shadow:-2px 0 var(--accent-neon);
+    animation: glitchTop 2.5s infinite linear alternate-reverse;
+  }
+  .glitch::after{
+    left:-2px; text-shadow:2px 0 var(--accent-dark);
+    animation: glitchBot 3s infinite linear alternate-reverse;
+  }
+  @keyframes glitchTop {
+    0% { clip:rect(10px,9999px,40px,0); transform:translate(-1px,-1px) skew(-0.5deg); }
+    20% { clip:rect(40px,9999px,80px,0); transform:translate(2px,0) skew(1deg); }
+    40% { clip:rect(0px,9999px,20px,0); transform:translate(-2px,1px) skew(-1deg); }
+    60% { clip:rect(30px,9999px,70px,0); transform:translate(1px,-1px) skew(0.5deg); }
+    80% { clip:rect(50px,9999px,90px,0); transform:translate(-1px,2px) skew(-0.25deg); }
+    100% { clip:rect(10px,9999px,40px,0); transform:translate(0,0) skew(0); }
+  }
+  @keyframes glitchBot {
+    0% { clip:rect(60px,9999px,100px,0); transform:translate(3px,0) skew(0.2deg); }
+    25% { clip:rect(0px,9999px,30px,0); transform:translate(-3px,-1px) skew(-0.6deg); }
+    50% { clip:rect(20px,9999px,60px,0); transform:translate(2px,2px) skew(0.2deg); }
+    75% { clip:rect(40px,9999px,80px,0); transform:translate(-2px,-2px) skew(-0.2deg); }
+    100% { clip:rect(60px,9999px,100px,0); transform:translate(0,0) skew(0); }
+  }
+
+  /* -------------------------
+     MODE: NEON CYBERPUNK (alternate variables)
+  ------------------------- */
+  body.neon {
+    color: var(--accent-neon);
+    background: radial-gradient(circle at top right, #120012 0%, #000000 40%);
+  }
+  body.neon .logo .dot{ background: linear-gradient(90deg,#ff00d0,#ff6fa3); box-shadow:0 0 18px #ff00d0 }
+  body.neon .btn { color:var(--accent-neon) }
+  body.neon .menu-item{ color:var(--accent-neon) }
+  body.neon .terminal{ border-color: rgba(255,0,208,0.06) }
+  body.neon .glitch::before{ text-shadow:-2px 0 #00ff9f }
+  body.neon .glitch::after{ text-shadow:2px 0 #ff00d0 }
+
+  /* small screens */
+  @media (max-width:880px){
+    .app { flex-direction:column; padding:16px; gap:12px }
+    .sidebar{ width:100%; height:auto; max-height:260px}
+    .main{ height:auto }
+    .terminal{ min-height:240px }
+  }
+
+</style>
+</head>
+<body>
+
+<!-- MATRIX CANVAS -->
+<canvas id="matrix"></canvas>
+
+<!-- BIOS / BOOT OVERLAY -->
+<div id="bios" aria-hidden="false">
+  <div class="bios-box">
+    <div class="bios-lines" id="biosText">
+      UEFI BIOS v2.14.0 - CyberShell Bootloader
+      System check: [OK]
+      CPU: x86_64 - 8 cores - 3.1GHz
+      RAM: 16384MB
+      Loading kernel modules...
+    </div>
+    <div class="bios-small">Press any key to continue or wait 3.5s to enter the interface...</div>
+  </div>
+</div>
+
+<!-- APP -->
+<div class="app" role="application">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar panel" aria-label="Menú lateral">
+    <div class="logo">
+      <div class="dot" aria-hidden="true"></div>
+      <div>
+        <div style="font-weight:900; letter-spacing:1px">CURSO DE C</div>
+        <div style="font-size:12px; opacity:0.7">Hacker Edition — Interface</div>
+      </div>
+    </div>
+
+    <div class="mode-toggle" style="margin-bottom:8px">
+      <div class="btn" id="btn-terminal">Dark Terminal</div>
+      <div class="btn neon" id="btn-neon">Neon Cyberpunk</div>
+    </div>
+
+    <nav aria-label="Navegación principal">
+      <!-- menu items -->
+      <a class="menu-item" href="cursoc1.html">1. Introducción</a>
+      <a class="menu-item" href="cursoc2.html">2. Mostrando información</a>
+      <a class="menu-item" href="cursoc3.html">3. Tipos de datos</a>
+      <a class="menu-item" href="cursoc4.html">4. Constantes</a>
+      <a class="menu-item" href="cursoc5.html">5. Operadores</a>
+      <a class="menu-item" href="cursoc6.html">6. Entrada por teclado</a>
+      <a class="menu-item" href="cursoc7.html">7. Sentencias</a>
+      <a class="menu-item" href="cursoc8.html">8. Funciones (básico)</a>
+      <a class="menu-item" href="cursoc9.html">9. Punteros</a>
+      <a class="menu-item" href="cursoc10.html">10. Arrays</a>
+      <a class="menu-item" href="cursoc11.html">11. Arrays Multidimensionales</a>
+    </nav>
+
+    <div style="margin-top:14px; font-size:12px; color:rgba(255,255,255,0.6)">
+      <div style="margin-bottom:6px; font-weight:700">Acciones rápidas</div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <div class="btn" id="clearBtn">Limpiar Terminal</div>
+        <div class="btn" id="typeBtn">Volver a escribir</div>
+        <div class="btn neon" id="glitchBtn">Glitch fuerte</div>
+      </div>
+    </div>
+
+    <div style="margin-top:18px; font-size:12px; color:rgba(255,255,255,0.5)">
+      ISC. ADRIEL LARIOS HERNANDEZ — <a href="mailto:cursoc@elrincondelc.com" style="color:inherit; text-decoration:underline">cursoc@elrincondelc.com</a>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main">
+    <div class="panel">
+      <div class="glitch" data-text="TERMINAL">TERMINAL</div>
+      <div class="terminal" id="terminal" role="log" aria-live="polite">
+        <span id="typed"></span><span class="cursor" id="cursor" aria-hidden="true"></span>
+      </div>
+    </div>
+
+    <div class="panel" style="display:flex; gap:12px; align-items:center; justify-content:space-between">
+      <div style="font-size:13px; opacity:0.9">Modo: <strong id="modeLabel">Dark Terminal</strong></div>
+      <div style="font-size:12px; opacity:0.8">Tips: Usa los botones para controlar la experiencia.</div>
+    </div>
+  </main>
+
+</div>
+
+<script>
+/* -------------------------
+   MATRIX RAIN IMPLEMENTATION
+------------------------- */
+(() => {
+  const canvas = document.getElementById('matrix');
+  const ctx = canvas.getContext('2d');
+  let W, H, cols, size = 16, drops;
+
+  function initCanvas(){
+    W = canvas.width = innerWidth;
+    H = canvas.height = innerHeight;
+    cols = Math.floor(W / size) + 1;
+    drops = Array(cols).fill(1).map(() => Math.floor(Math.random()*H));
+  }
+  initCanvas();
+  window.addEventListener('resize', initCanvas);
+
+  function draw(){
+    ctx.fillStyle = 'rgba(0,0,0,0.06)';
+    ctx.fillRect(0,0,W,H);
+
+    ctx.fillStyle = 'rgba(0,255,159,0.9)';
+    ctx.font = size + 'px monospace';
+
+    for(let i=0;i<cols;i++){
+      const text = String.fromCharCode(33 + Math.random()*94);
+      ctx.fillText(text, i*size, drops[i]*size);
+
+      if(drops[i]*size > H && Math.random() > 0.975) drops[i]=0;
+      drops[i]++;
+    }
+    requestAnimationFrame(draw);
+  }
+  requestAnimationFrame(draw);
+})();
+
+/* -------------------------
+   BIOS SPLASH SIMULATION
+------------------------- */
+(() => {
+  const bios = document.getElementById('bios');
+  const biosText = document.getElementById('biosText');
+
+  // simulate boot lines typing
+  const lines = [
+    "UEFI BIOS v2.14.0 - CyberShell Bootloader",
+    "System check: [OK]",
+    "CPU: x86_64 - 8 cores - 3.1GHz",
+    "RAM: 16384MB",
+    "Loading kernel modules...",
+    "Checking filesystem...",
+    "Mounting virtual drives...",
+    "Starting interface in 3... 2... 1..."
+  ];
+  let li = 0, char = 0;
+
+  function typeLine(){
+    if(li >= lines.length){
+      // auto close after short delay
+      setTimeout(()=> closeBios(), 1000);
+      return;
+    }
+    const line = lines[li];
+    const current = biosText.textContent.split('\\n') || [];
+    // append characters
+    if(char < line.length){
+      biosText.textContent = (biosText.textContent.length ? biosText.textContent + '' : '') + line[char++];
+      setTimeout(typeLine, 18 + Math.random()*40);
+    } else {
+      biosText.textContent += '\\n';
+      li++; char = 0;
+      setTimeout(typeLine, 180);
+    }
+  }
+  typeLine();
+
+  // close function
+  function closeBios(){
+    bios.style.transition = 'opacity .6s ease, transform .6s ease';
+    bios.style.opacity = 0;
+    bios.style.transform = 'scale(.98)';
+    setTimeout(()=> { bios.style.display='none'; bios.setAttribute('aria-hidden','true'); }, 650);
+  }
+
+  // any key to skip
+  function anyKey(e){
+    closeBios();
+    window.removeEventListener('keydown', anyKey);
+  }
+  window.addEventListener('keydown', anyKey);
+  // safety: auto close in 3.5s if not finished
+  setTimeout(()=> { if(bios.style.display !== 'none') closeBios(); }, 3500);
+})();
+
+/* -------------------------
+   TYPING EFFECT FOR TERMINAL
+------------------------- */
+(function(){
+  const typedEl = document.getElementById('typed');
+  const cursor = document.getElementById('cursor');
+  const clearBtn = document.getElementById('clearBtn');
+  const typeBtn = document.getElementById('typeBtn');
+  const glitchBtn = document.getElementById('glitchBtn');
+  const btnTerminal = document.getElementById('btn-terminal');
+  const btnNeon = document.getElementById('btn-neon');
+  const modeLabel = document.getElementById('modeLabel');
+
+  // content to type
+  const content = [
+    "usuario@curso-c:~$ cat /home/curso/README\n",
+    "Bienvenido al Curso de C - Hacker Edition\n",
+    "Este curso cubre desde lo básico hasta temas avanzados.\n",
+    "Consejo: experimenta en un entorno seguro. No ejecutes código que no entiendas.\n\n",
+    "Contenido disponible:\n",
+    "1) Introducción\n2) Mostrando información por pantalla\n3) Tipos de Datos\n4) Constantes (#define)\n5) Manipulando datos (Operadores)\n6) Entrada por teclado\n7) Sentencias\n8) Funciones\n9) Punteros\n10) Arrays\n...\n",
+    "usuario@curso-c:~$ "
+  ].join('');
+
+  let idx = 0, offset = 0, paused = false, typingTimer = null;
+
+  function typeStep(){
+    if(paused) return;
+    const speed = 18 + Math.random()*40;
+    if(offset < content.length){
+      typedEl.textContent += content[offset++];
+      scrollTerminal();
+      typingTimer = setTimeout(typeStep, speed);
+    } else {
+      // keep prompt
+    }
+  }
+
+  function startTyping(){
+    stopTyping();
+    typedEl.textContent = '';
+    offset = 0;
+    paused = false;
+    typeStep();
+  }
+  function stopTyping(){
+    paused = true;
+    if(typingTimer) clearTimeout(typingTimer);
+  }
+
+  function scrollTerminal(){
+    const term = document.getElementById('terminal');
+    term.scrollTop = term.scrollHeight;
+  }
+
+  clearBtn.addEventListener('click', ()=>{
+    stopTyping();
+    typedEl.textContent = '';
+  });
+
+  typeBtn.addEventListener('click', ()=>{
+    startTyping();
+  });
+
+  // GLITCH stronger: toggle a class on headline that accelerates keyframes
+  glitchBtn.addEventListener('click', ()=>{
+    const g = document.querySelector('.glitch');
+    g.style.filter = 'drop-shadow(0 0 26px rgba(255,0,208,0.18))';
+    g.style.transition = 'filter .2s ease';
+    // animate fast for a bit
+    g.style.animationDuration = '0.6s';
+    setTimeout(()=> { g.style.animationDuration = ''; g.style.filter = ''; }, 3000);
+  });
+
+  // MODE SWITCHING
+  function setMode(mode){
+    if(mode === 'neon'){
+      document.body.classList.add('neon');
+      modeLabel.textContent = 'Neon Cyberpunk';
+    } else {
+      document.body.classList.remove('neon');
+      modeLabel.textContent = 'Dark Terminal';
+    }
+  }
+  btnNeon.addEventListener('click', ()=> setMode('neon'));
+  btnTerminal.addEventListener('click', ()=> setMode('dark'));
+
+  // start initial typing after bios closes
+  window.addEventListener('load', ()=> {
+    // small delay so bios overlay can finish
+    setTimeout(()=> startTyping(), 800);
+  });
+})();
+
+/* -------------------------
+   ACCESSIBILITY / FINER UX
+------------------------- */
+/* allow clicking anywhere to focus and resume typing cursor */
+document.body.addEventListener('click', ()=> {
+  const cursor = document.getElementById('cursor');
+  if(cursor) cursor.style.animationPlayState='running';
+});
+
+/* End of script */
+</script>
+
+</body>
+</html>

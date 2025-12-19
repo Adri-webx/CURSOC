@@ -1,0 +1,271 @@
+<HTML><!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<HEAD>
+<!-- InstanceBeginEditable name="doctitle" -->
+<TITLE>Curso de C - Escritura de Ficheros</TITLE>
+<!-- InstanceEndEditable --> 
+<meta name="decription" content="Curso de C - Introducción">
+<meta name="keywords" content="Programación, Curso de C, C">
+<META NAME="GENERATOR" CONTENT="Arachnophilia 3.5">
+<META NAME="FORMATTER" CONTENT="Arachnophilia 3.5">
+<meta name="author" content="Gorka Urrutia">
+<meta name="DC.Creator" content="Gorka Urrutia">
+<META name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="cursoc20.css">
+<!-- InstanceBeginEditable name="head" -->
+<!-- InstanceEndEditable -->
+</HEAD>
+
+<BODY>
+<a name="arriba"></a> 
+
+<!-- InstanceBeginEditable name="Titulo" --><h1>Escritura de Ficheros</h1><!-- InstanceEndEditable --> 
+
+<p class="barranavegaciontop"><!-- InstanceBeginEditable name="BarraNavegacion" --> 
+<a href="cursoc19.html">[Anterior]</a> <a href="cursoc21.html">[Siguiente]</a> 
+<a href="index.html" target="_top">[Contenido]</a>
+<!-- InstanceEndEditable --></p>
+
+<!-- InstanceBeginEditable name="Cuerpo" -->
+
+<a name="contenido"></a>
+<h2>Contenido</h2>
+
+<ul>
+    <li><a href="#intro" class="enlace">Introducción</a></li>
+    <li><a href="#escritura" class="enlace">Escritura de un fichero</a>
+        <ul>
+            <li><a href="#file" class="enlace">El puntero FILE *</a></li>
+            <li><a href="#fopen" class="enlace">Abrir el fichero - fopen</a></li>
+            <li><a href="#putc" class="enlace">Lectura del origen y escritura en destino - getc y putc</a></li>
+            <li><a href="#fclose" class="enlace">Cerrar el fichero - fclose</a></li>
+        </ul>
+    </li>
+    <li><a href="#fputs" class="enlace">Escritura de líneas - fputs</a></li>
+    <li><a href="#ejercicios" class="enlace">Ejercicios</a></li>
+</ul>
+
+<a name="intro"></a>
+<h2>Introducción</h2>
+
+<p>En este capítulo vamos a completar la parte que nos faltaba en el anterior capítulo: escribir en un fichero.</p>
+
+<p>Como en el capítulo anterior, vamos a verlo con un ejemplo. En este ejemplo abrimos un fichero '<i>origen.txt</i>' y lo copiamos en otro fichero '<i>destino.txt</i>'. Además, el fichero se muestra en pantalla. Las partes nuevas están marcadas en negrita para que se vea la diferencia:</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+
+int main()
+    {
+    FILE *origen, <b>*destino</b>;
+    char letra;
+
+    origen = fopen("origen.txt", "r");
+    <b>destino = fopen("destino.txt", "w");</b>
+    if (origen == NULL || destino == NULL)
+       {
+       printf("Problemas con los ficheros.\n");
+       exit(1);
+       }
+    letra = getc(origen);
+    while (feof(origen) == 0)
+          {
+          <b>putc(letra, destino);</b>
+          printf("%c", letra);
+          letra = getc(origen);
+          }
+    if (fclose(origen) != 0)
+       printf("Problemas al cerrar el fichero origen.txt\n");
+    <b>if (fclose(destino) != 0)
+       printf("Problemas al cerrar el fichero destino.txt\n");</b>
+    }
+</pre><div class="comprobado">Comprobado con DJGPP</div></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="escritura"></a>
+<h2>Escritura de un fichero</h2>
+
+<a name="file"></a>
+<h3>El puntero FILE *</h3>
+
+<p>Como hemos visto en el capítulo anterior, el puntero FILE es la base de la escritura y lectura de archivos. Por eso definimos dos punteros FILE:</p>
+
+<ul class="texto">
+<li>el puntero 'origen', donde vamos a almacenar la información sobre el fichero origen.txt</li>
+<li>'destino', donde guardamos la del fichero destino.txt (el nombre del puntero no tiene por qué coincidir con el del fichero).</li>
+</ul>
+
+<a name="fopen"></a>
+<h3>Abrir el fichero - fopen</h3>
+
+<p>El siguiente paso, como antes, es abrir el fichero usando fopen. La diferencia es que ahora tenemos que abrirlo para escritura. Usamos el modo 'w' (crea el fichero o lo vacía si existe) porque queremos crear un fichero.</p>
+
+<p>Recordemos que después de abrir un fichero hay que comprobar si la operación se ha realizado con éxito. En este caso, como es un sencillo ejemplo, los he comprobado ambos a la vez:</p>
+
+<div class="ejemplo"><pre>
+if (origen == NULL || destino == NULL)
+</pre></div>
+
+<p>pero es más correcto hacerlo por separado, así sabemos dónde se está produciendo el posible fallo.</p>
+
+<p>Por comodidad para el lector, repito aquí la lista de modos posibles:</p>
+
+<table border="1">
+<tr>
+<td class="texto">r</td>
+<td class="texto">Abre un fichero existente para lectura.</td>
+</tr>
+<tr>
+<td class="texto">w</td>
+<td class="texto">Crea un fichero nuevo (o borra su contenido si existe) y lo abre para escritura.</td>
+</tr>
+<tr>
+<td class="texto">a</td>
+<td class="texto">Abre un fichero (si no existe lo crea) para escritura. El puntero se sitúa al final del archivo, de forma que se puedan añadir datos sin borrar los existentes.</td>
+</tr>
+</table>
+
+<p>y los modificadores eran:</p>
+
+<table border="1">
+<tr>
+<td class="texto">b</td>
+<td class="texto">Abre el fichero en modo binario.</td>
+</tr>
+<tr>
+<td class="texto">t</td>
+<td class="texto">Abre el fichero en modo texto.</td>
+</tr>
+<tr>
+<td class="texto">+</td>
+<td class="texto">Abre el fichero para lectura y escritura.</td>
+</tr>
+</table>
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="putc"></a>
+<h2>
+    Lectura del origen y escritura en destino - getc y putc
+</h2>
+
+<p>Como se puede observar en el ejemplo, la lectura del fichero se hace igual que lo que vimos en el capítulo anterior. Para la escritura usamos la función <strong>putc</strong>:</p>
+
+<div class="ejemplo"><pre>
+int putc(int c, FILE *fichero);
+</pre></div>
+
+<p>donde <i>c</i> contiene el carácter que queremos escribir en el fichero y el puntero <i>fichero</i> es el fichero sobre el que trabajamos.</p>
+
+<p>De esta forma vamos escribiendo en el fichero <i>destino.txt</i> el contenido del fichero <i>origen.txt</i>.</p>
+
+<a name="comprobar"></a>
+<h3>Comprobar fin de fichero</h3>
+
+<p>Como siempre que leemos datos de un fichero debemos comprobar si hemos llegado al final. Solo debemos comprobar si estamos al final del fichero que leemos. No tenemos que comprobar el final del fichero en el que escribimos, puesto que lo estamos creando y aún no tiene final.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="flcose"></a>
+<h2>
+    Cerrar el fichero - fclose
+</h2>
+
+<p>Y por fin lo que nunca debemos olvidar al trabajar con ficheros: cerrarlos. Debemos cerrar tanto los ficheros que leemos como aquellos sobre los que escribimos.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="fputs"></a>
+<h2>
+    Escritura de líneas - fputs
+</h2>
+
+<p>La función <strong>fputs</strong> trabaja junto con la función fgets que vimos en el capítulo anterior:</p>
+
+<div class="ejemplo"><pre>
+int fputs(const char *cadena, FILE *fichero);
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="ejercicios"></a>
+<h2>
+    Ejercicios
+</h2>
+
+<a name="ejercicio1"></a>
+<h3>Ejercicio 1</h3>
+
+<p>Escribe un programa que lea un fichero y le suprima todas las vocales.</p>
+
+<p>Es decir que siendo el fichero origen.txt:</p>
+
+<pre>El alegre campesino
+pasea por el campo
+ajeno a que el toro
+se acerca por detrás
+</pre>
+
+<p>El fichero destino.txt sea:</p>
+
+<pre>l lgr cmpsn
+ps pr l cmp
+jn  q l tr
+s crc pr dtrás
+</pre>
+
+<a name="ejercicio2"></a>
+<h3>Ejercicio 2</h3>
+
+<p>La solución propuesta no elimina las vocales acentuadas, modifica el programa para conseguirlo.</p>
+
+<a name="sol1"></a>
+<h3>Solución al ejercicio 1</h3>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+
+int main()
+    {
+    FILE *origen, *destino;
+    char letra;
+
+    origen=fopen("origen.txt","r");
+    destino=fopen("destino.txt","w");
+    if (origen==NULL || destino==NULL)
+       {
+       printf("Problemas con los ficheros.\n");
+       exit(1);
+       }
+    letra=getc(origen);
+    while (feof(origen)==0)
+          {
+          if (!strchr("AEIOUaeiou", letra)) putc(letra, destino);
+          letra=getc(origen);
+          }
+    if (fclose(origen)!=0)
+       printf("Problemas al cerrar el fichero origen.txt\n");
+    if (fclose(destino)!=0)
+       printf("Problemas al cerrar el fichero destino.txt\n");
+    }
+</pre><div class="comprobado">Comprobado con DJGPP</div></div>
+
+<a name="sol2"></a>
+<h3>Solución al ejercicio 2</h3>
+
+<p>Lo único que hay que hacer es añadir "ÁÉÍÓÚáéíóú" a la línea:</p>
+
+<div class="ejemplo"><pre>
+if (!strchr("AEIOUaeiouÁÉÍÓÚáéíóú", letra)) putc(letra, destino);
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+<a href="cursoc19.html">[Anterior]</a> 
+<a href="cursoc21.html">[Siguiente]</a>
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</BODY>
+
+<!-- InstanceEnd --></HTML>

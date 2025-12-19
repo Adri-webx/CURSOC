@@ -1,0 +1,344 @@
+<HTML><!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<HEAD>
+<!-- InstanceBeginEditable name="doctitle" -->
+<TITLE>Curso de C - Introducción a las Funciones</TITLE>
+<!-- InstanceEndEditable --> 
+<meta name="description" content="Curso de C - Introducción">
+<meta name="keywords" content="Programación, Curso de C, C">
+<meta name="author" content="Gorka Urrutia">
+<link rel="stylesheet" href="cursoc8.css">
+<!-- InstanceBeginEditable name="head" -->
+<!-- InstanceEndEditable -->
+</HEAD>
+<BODY>
+<a name="arriba"></a> 
+
+<!-- InstanceBeginEditable name="Titulo" -->
+<h1>Introducción a las Funciones</h1>
+<!-- InstanceEndEditable -->
+
+<p class="barranavegaciontop">
+<a href="cursoc7.html">[Anterior]</a>
+<a href="cursoc9.html">[Siguiente]</a>
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<!-- InstanceBeginEditable name="Cuerpo" -->
+<a name="arriba"></a>
+
+<a name="contenido"></a>
+<h2>Contenido del Capítulo:</h2>
+<ul>
+<li><a href="#intro">Introducción</a></li>
+<li><a href="#definicion">Definición de una función</a></li>
+<li><a href="#donde">Dónde se define una función</a></li>
+<li><a href="#vida">Vida de una variable</a></li>
+<li><a href="#ejercicios">Ejercicios</a></li>
+</ul>
+
+<a name="intro"></a>
+<h2>Introducción</h2>
+
+<p>Vamos a dar un paso más en la complejidad de nuestros programas. Vamos a empezar a usar funciones creadas por nosotros. Las funciones son de gran utilidad en los programas. Nos ayudan a que sean más legibles y más cortos. Con ellas estructuramos mejor los programas.</p>
+
+<p>Una función sirve para realizar tareas concretas y simplificar el programa. Nos evita tener que escribir el mismo código varias veces. Ya hemos visto en el curso algunas funciones como printf, gotoxy, scanf y clrscr. Algunas de éstas están definidas en una biblioteca estándar de C, por lo que no necesitamos preocuparnos de ellas, el compilador se encarga automáticamente.</p>
+
+<p>Sin embargo, nosotros también podemos definir nuestras propias funciones. Pocas veces se ve un programa algo complejo que no use funciones. Una de ellas, que usamos siempre, es la función <b>main</b>.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="definicion"></a>
+<h2>Definición de una función</h2>
+
+<p>Una función tiene el siguiente formato:</p>
+
+<div class="ejemplo"><pre>
+tipo_de_variable nombre_de_la_funcion(argumentos)
+{
+    definicion de variables;
+
+    cuerpo de la función;
+
+    return 0;
+}
+</pre></div>
+
+<p>Poco a poco, empecemos por <b>nombre_de_la_funcion</b>. Solo puede contener letras, números y el símbolo '_'. No se pueden usar acentos ni espacios. Además, debe empezar por una letra, no por un número. Este nombre se usa para llamar a la función dentro del programa.</p>
+
+<p><b>tipo_de_variable:</b> Cuando una función se ejecuta y termina, puede devolver un valor. Este valor puede ser cualquier tipo de variable que hemos visto en el capítulo de Tipos de datos (int, char, float, double) o un tipo definido por nosotros. El valor devuelto suele ser el resultado de las operaciones realizadas en la función, o indicar si tuvieron éxito o no.</p>
+
+<p>También podemos usar <b>void</b>, que permite que la función no devuelva ningún valor.</p>
+
+<p><b>Definición de variables:</b> Las variables definidas dentro de una función solo tienen validez dentro de ella. No se pueden usar en otra función.</p>
+
+<p><b>Cuerpo de la función:</b> Aquí va el código que ejecuta la función.</p>
+
+<p><b>Return:</b> Indica el valor que la función devuelve. Debe ser del mismo tipo que <i>tipo_de_variable</i>. Puede ser una constante o una variable.</p>
+
+<p><b>Argumentos:</b> Son variables que se pasan como datos a la función, separadas por comas y con su tipo de variable.</p>
+
+<p>Las funciones deben definirse antes de ser llamadas. En los ejemplos a continuación se llama a la función desde <b>main</b>, por lo que debemos definirlas antes que <b>main</b>.</p>
+
+<h3>Ejemplo 1: Función sin argumentos que no devuelve nada</h3>
+
+<p>Este programa llama a la función <b>prepara_pantalla</b> que borra la pantalla y muestra el mensaje "La pantalla está limpia".</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void prepara_pantalla() /* No se debe poner punto y coma aquí */
+{
+    clrscr();
+    printf("La pantalla está limpia\n");
+    return; /* No hace falta devolver ningún valor */
+}
+
+int main()
+{
+    prepara_pantalla(); /* Llamamos a la función */
+}
+</pre></div>
+
+<h3>Ejemplo 2: Función con argumentos que no devuelve ningún valor</h3>
+
+<p>La función <b>compara</b> toma dos números, los compara y nos dice cuál es mayor.</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void compara(int a, int b) /* Parámetros a y b de la función */
+{
+    if (a &gt; b)
+        printf("%i es mayor que %i\n", a, b);
+    else
+        printf("%i es mayor que %i\n", b, a);
+}
+
+int main()
+{
+    int num1, num2;
+
+    printf("Introduzca dos números: ");
+    scanf("%i %i", &num1, &num2);
+
+    compara(num1, num2); /* Llamamos a la función con sus argumentos */
+
+    return 0;
+}
+</pre></div>
+
+<h3>Ejemplo 3: Función con argumentos que devuelve un valor</h3>
+
+<p>Este ejemplo es como el anterior, pero devuelve como resultado el mayor de los dos números.</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+int compara(int a, int b) /* Parámetros a y b de la función */
+{
+    int mayor; /* Variable local de la función */
+
+    if (a &gt; b)
+        mayor = a;
+    else
+        mayor = b;
+
+    return mayor;
+}
+
+int main()
+{
+    int num1, num2;
+    int resultado;
+
+    printf("Introduzca dos números: ");
+    scanf("%i %i", &num1, &num2);
+
+    resultado = compara(num1, num2); /* Recogemos el valor que devuelve la función */
+    printf("El mayor de los dos es %i\n", resultado);
+
+    return 0;
+}
+</pre></div>
+<p>En este ejemplo podíamos haber hecho también:</p>
+
+<div class="ejemplo"><pre>
+printf("El mayor de los dos es %i\n", compara(num1, num2));
+</pre></div>
+
+<p>De esta forma nos ahorramos tener que definir la variable 'resultado'.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="donde"></a>
+<h2>Dónde se definen las funciones</h2>
+
+<p>Las funciones deben definirse siempre antes de donde se usan. Lo habitual en un programa es:</p>
+
+<table border="1" cellspacing="0" cellpadding="4">
+<tr>
+    <td bgcolor="#0000ff"><b><font color="#ffffff">Sección</font></b></td>
+    <td bgcolor="#0000ff"><b><font color="#ffffff">Descripción</font></b></td>
+</tr>
+<tr>
+    <td>Includes</td>
+    <td>Aquí se indican qué ficheros externos se usan</td>
+</tr>
+<tr>
+    <td>Definiciones</td>
+    <td>Aquí se definen las constantes que se usan en el programa</td>
+</tr>
+<tr>
+    <td>Definición de variables</td>
+    <td>Aquí se definen las variables globales (las que se pueden usar en TODAS las funciones)</td>
+</tr>
+<tr>
+    <td>Definición de funciones</td>
+    <td>Aquí es donde se definen las funciones</td>
+</tr>
+<tr>
+    <td>Función main</td>
+    <td>Aquí se define la función main</td>
+</tr>
+</table>
+
+<p>Esta es una forma muy habitual de estructurar un programa. Sin embargo, esto no es algo rígido, no tiene por qué hacerse así, pero es recomendable.</p>
+
+<p>Se puede hacer de otra forma, también aconsejable. Consiste en definir después de las variables las cabeceras de las funciones, sin escribir su código. Esto nos permite luego poner las funciones en cualquier orden. Ejemplo:</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+void compara(int a, int b); /* Definimos la cabecera de la función */
+
+int main()
+{
+    int num1, num2;
+    int resultado;
+
+    printf("Introduzca dos números: ");
+    scanf("%i %i", &num1, &num2);
+    
+    resultado = compara(num1, num2);
+    printf("El mayor de los dos es %i\n", resultado);
+    
+    return 0;
+}
+
+int compara(int a, int b) /* Ahora podemos poner el cuerpo de la función donde queramos. */
+{                        /* Incluso después de donde la llamamos (main) */
+    int mayor;
+    if (a &gt; b)
+        mayor = a;
+    else
+        mayor = b;
+
+    return mayor;
+}
+</pre></div>
+
+<p>Cuando se define la cabecera de la función sin su cuerpo (o código) debemos poner un ';' al final. Cuando definamos el cuerpo más tarde no debemos poner el ';', se hace como una función normal.</p>
+
+<p>La definición debe ser igual cuando definimos solo la cabecera y cuando definimos el cuerpo: mismo nombre, mismo número y tipo de parámetros y mismo tipo de valor devuelto.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="vida"></a>
+<h2>Vida de una variable</h2>
+
+<p>Cuando definimos una variable dentro de una función, esa variable solo es válida dentro de la función. Si definimos una variable dentro de <b>main</b> solo podremos usarla dentro de <b>main</b>. Si por el contrario la definimos como variable global, antes de las funciones, se puede usar en todas las funciones.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+<p>Podemos crear una variable global y en una función una variable local con el mismo nombre. Dentro de la función, cuando llamamos a esa variable, llamamos a la local, no a la global. Esto no da errores pero puede crear confusión al programar y al analizar el código.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="ejercicios"></a>
+<h2>Ejercicios</h2>
+
+<p><b><u>Ejercicio 1:</u></b> Descubre los errores:</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;conio.h&gt;
+
+int main()
+{
+    int num1, num2;
+    int resultado;
+
+    printf("Introduzca dos números: ");
+    scanf("%i %i", &num1, &num2);
+    resultado = compara(num1, num2);
+    printf("El mayor de los dos es %i\n", resultado);
+    
+    return 0;
+}
+
+int compara(int a, int b)
+{
+    int mayor;
+    if (a &gt; b) 
+        mayor = a;
+    else 
+        mayor = b;
+    return mayor;
+}
+</pre></div>
+
+<p><b>Solución</b>:</p>
+
+<ul class="texto">
+<li>Había una coma después de <code>int resultado</code> en vez de un punto y coma.</li>
+<li>Llamamos a la función <code>compara</code> dentro de <code>main</code> antes de definirla.</li>
+<li>Cuando definimos la función <code>compara</code> con su cuerpo, se había puesto un punto y coma al final de la definición, lo cual es un error.</li>
+</ul>
+
+<p><b><u>Ejercicio 2:</u></b> Busca los errores.</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+
+int resultado(int parametro); /* Cabecera correcta */
+
+int main()
+{
+    int a, b;
+
+    a = 2; b = 3;
+    printf("%i", resultado(a));
+    
+    return 0;
+}
+
+int resultado(int parametro)
+{
+    int b = 3; /* b debe definirse dentro de la función si se quiere usar */
+    return parametro + b;
+}
+</pre></div>
+
+<p><b>Solución</b>:</p>
+
+<ul class="texto">
+<li>Se debe definir la cabecera de <code>resultado</code> con punto y coma.</li>
+<li>El tipo de la función debe coincidir entre la cabecera y el cuerpo. Aquí usamos <code>int</code> en ambos.</li>
+<li>En la función <code>resultado</code> no se puede usar la variable <code>b</code> de <code>main</code>, ya que no es global. Debe definirse dentro de la función o pasarse como argumento.</li>
+<li>En <code>printf</code> faltaba cerrar el paréntesis.</li>
+</ul>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<!-- InstanceEndEditable --> 
+<p class="barranavegacionabajo"><!-- InstanceBeginEditable name="PieNavegacion" --> 
+<a href="cursoc7.html">[Anterior]</a> <a href="cursoc9.html">[Siguiente]</a> 
+  <a href="index.html" target="_top">[Contenido]</a>
+<!-- InstanceEndEditable --></p>
+
+</BODY>
+
+<!-- InstanceEnd --></HTML>

@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curso de C - Strings (Cadenas de texto)</title>
+    <meta name="description" content="Curso de C - Manejo de cadenas de texto en C">
+    <meta name="keywords" content="Programación, Curso de C, C, Strings, Cadenas de texto">
+    <meta name="author" content="Gorka Urrutia">
+    <link rel="stylesheet" href="cursoc12.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<h1>Strings (Cadenas de texto)</h1>
+
+<p class="barranavegaciontop">
+    <a href="cursoc11.html">[Anterior]</a>
+    <a href="cursoc13.html">[Siguiente]</a>
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<a name="contenido"></a>
+<h2>Contenido del Capítulo:</h2>
+<ul>
+    <li><a href="#intro">Introducción</a></li>
+    <li><a href="#pordentro">Las cadenas por dentro</a></li>
+    <li><a href="#funcioneslibc">Funciones de manejo de cadenas</a>
+        <ul>
+            <li><a href="#strlen">strlen</a></li>
+            <li><a href="#strcpy">strcpy</a></li>
+            <li><a href="#strcat">strcat - unir cadenas</a></li>
+            <li><a href="#sprintf">sprintf</a></li>
+            <li><a href="#strcmp">strcmp</a></li>
+            <li><a href="#mayus">toupper() y tolower() - Convertir a mayúsculas y minúsculas</a></li>
+        </ul>
+    </li>
+    <li><a href="#entrada">Entrada de cadenas por teclado</a>
+        <ul>
+            <li><a href="#scanf">scanf</a></li>
+            <li><a href="#gets">gets</a></li>
+            <li><a href="#buffer">Qué son los buffer y cómo funcionan</a></li>
+            <li><a href="#getchar">getchar</a></li>
+        </ul>
+    </li>
+    <li><a href="#punteros">Recorrer cadenas con punteros</a></li>
+    <li><a href="#arrays">Arrays de cadenas</a></li>
+    <li><a href="#ordenar">Ordenar un array de cadenas</a></li>
+    <li><a href="#ejercicios">Ejercicios</a></li>
+</ul>
+
+<hr>
+
+<a name="intro"></a>
+<h2>Introducción</h2>
+
+<p>Vamos a ver finalmente cómo manejar texto con <span class="letraC">C</span>. Hasta ahora sólo sabíamos mostrarlo por pantalla.</p>
+
+<p>En <span class="letraC">C</span> no existe un tipo <em>string</em> como en otros lenguajes. Para almacenar texto se utilizan arrays de <em>char</em>, que funcionan igual que los demás arrays, pero ahora con letras en vez de números.</p>
+
+<p>Se les llama cadenas, strings o tiras de caracteres. A partir de ahora las llamaremos <strong>cadenas</strong>.</p>
+
+<p>Para declarar una cadena se hace como un array:</p>
+
+<div class="ejemplo">
+<pre>
+char texto[20];
+</pre>
+</div>
+
+<p>No podemos almacenar más de 20 caracteres en este ejemplo. Veamos un programa que pide al usuario su nombre y lo muestra:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char nombre[20];
+
+    printf("Introduzca su nombre (20 letras máximo): ");
+    scanf("%s", nombre);
+
+    printf("\nEl nombre que ha escrito es: %s\n", nombre);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>En el <code>scanf</code> no usamos <strong>&amp;</strong> porque <em>nombre</em> ya es la dirección del primer elemento del array (<code>&nombre[0]</code>).</p>
+
+<p>Al imprimir con <code>%s</code> se imprime toda la cadena automáticamente.</p>
+
+<p>En <span class="letraC">C</span> no se puede hacer lo siguiente:</p>
+
+<div class="ejemplo">
+<pre>
+int main() {
+    char texto[20];
+
+    texto = "Hola";  // ❌ Esto no funciona
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curso de C - Strings (Cadenas de texto)</title>
+    <meta name="description" content="Curso de C - Manejo interno de cadenas y funciones de la biblioteca C">
+    <meta name="keywords" content="Programación, Curso de C, Strings, Cadenas, C">
+    <link rel="stylesheet" href="cursoc12.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<h2><a name="pordentro">Las cadenas por dentro</a></h2>
+
+<p>Es interesante saber cómo funciona una cadena por dentro, por eso vamos a ver primero cómo se inicializa una cadena.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char nombre[] = "Gorka";
+
+    printf("Texto: %s\n", nombre);
+    printf("Tamaño de la cadena: %i bytes\n", sizeof nombre);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Resultado al ejecutar:</p>
+
+<div class="ejemplo">
+<pre>
+Texto: Gorka
+Tamaño de la cadena: 6 bytes
+</pre>
+</div>
+
+<p>¡Qué curioso! La cadena es "Gorka", sin embargo ocupa 6 bytes. Cada <em>char</em> ocupa un byte, y el sexto elemento corresponde al símbolo <strong>'\0'</strong> que indica el fin de la cadena. Por eso el programa sabe cuántos caracteres imprimir.</p>
+
+<p>El programa anterior es equivalente a:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char nombre[] = { 'G', 'o', 'r', 'k', 'a', '\0' };
+
+    printf("Texto: %s\n", nombre);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si no pusiéramos el '\0' al final:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char nombre[] = { 'G', 'o', 'r', 'k', 'a' };
+
+    printf("Texto: %s\n", nombre);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>En ese caso, después de "Gorka" puede aparecer cualquier cosa, ya que el programa no encuentra el '\0' y no sabe cuándo detenerse. Por eso siempre se recomienda inicializar cadenas correctamente.</p>
+
+<p>Importante: la longitud de una cadena es la longitud del texto más el símbolo de fin de cadena. Por ejemplo:</p>
+
+<div class="ejemplo">
+<pre>
+char nombre[6] = "Gorka";
+</pre>
+</div>
+
+<p>Si olvidamos esto, podemos tener problemas al trabajar con cadenas.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<hr>
+
+<h2><a name="funcioneslibc">Funciones de manejo de cadenas</a></h2>
+
+<p>Existen varias funciones en la biblioteca estándar de <span class="letraC">C</span> para el manejo de cadenas:</p>
+
+<ul>
+    <li><a href="#strlen">strlen</a></li>
+    <li><a href="#strcpy">strcpy</a></li>
+    <li><a href="#strcat">strcat</a></li>
+    <li><a href="#sprintf">sprintf</a></li>
+    <li><a href="#strcmp">strcmp</a></li>
+</ul>
+
+<p>Para usar estas funciones debemos incluir la librería:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;string.h&gt;
+</pre>
+</div>
+
+<h3><a name="strlen">strlen</a></h3>
+
+<p>Esta función devuelve el número de caracteres de la cadena, <strong>sin contar el '\0'</strong>.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char texto[] = "Gorka";
+    int longitud;
+
+    longitud = strlen(texto);
+    printf("La cadena \"%s\" tiene %i caracteres.\n", texto, longitud);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si no tuviéramos la función <code>strlen</code>, podríamos implementarla así:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char texto[] = "Gorka";
+    char *p;
+    int longitud = 0;
+
+    p = texto;
+    while (*p != '\0') {
+        longitud++;
+        printf("%c\n", *p);  /* Mostramos la letra actual */
+        p++;                  /* Avanzamos a la siguiente letra */
+    }
+    printf("La cadena \"%s\" tiene %i caracteres.\n", texto, longitud);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Explicación: usamos un puntero <code>p</code> que recorre la cadena. Mientras no llegue al fin de cadena ('\0'), incrementamos la longitud y mostramos el carácter actual.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+</body>
+</html>
+
+<br>
+<a name="strcpy"><h3>strcpy</h3></a>
+
+<div class="ejemplo">
+<pre>
+#include &lt;string.h&gt;
+
+char *strcpy(char *cadena1, const char *cadena2);
+</pre>
+</div>
+
+<p>La función <code>strcpy</code> copia el contenido de <code>cadena2</code> en <code>cadena1</code>. <code>cadena2</code> puede ser una variable o una cadena directa (por ejemplo "hola"). Es importante asegurarse de que la cadena destino tenga espacio suficiente para albergar la cadena origen.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char textocurso[] = "Este es un curso de C.";
+    char destino[50];
+
+    strcpy(destino, textocurso);
+    printf("Valor final: %s\n", destino);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Ejemplo con cadena destino inicializada y sustitución completa:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char destino[50] = "Esto no es un curso de HTML sino un curso de C.";
+
+    printf("%s\n", destino);
+    strcpy(destino, "Este es un curso de C.");
+    printf("%s\n", destino);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<br>
+<a name="strcat"><h3>strcat</h3></a>
+
+<div class="ejemplo">
+<pre>
+#include &lt;string.h&gt;
+
+char *strcat(char *cadena1, const char *cadena2);
+</pre>
+</div>
+
+<p>La función <code>strcat</code> añade <code>cadena2</code> al final de <code>cadena1</code>. Hay que asegurarse de que la cadena destino tenga espacio suficiente.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char nombre_completo[50];
+    char nombre[] = "Gorka";
+    char apellido[] = "Urrutia";
+
+    strcpy(nombre_completo, nombre);
+    strcat(nombre_completo, " ");
+    strcat(nombre_completo, apellido);
+
+    printf("El nombre completo es: %s.\n", nombre_completo);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Primero copiamos el nombre en <code>nombre_completo</code> usando <code>strcpy</code> para limpiar cualquier valor previo. Luego añadimos un espacio y finalmente el apellido con <code>strcat</code>.</p>
+
+<br>
+<a name="sprintf"><h3>sprintf</h3></a>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int sprintf(char *destino, const char *format, ...);
+</pre>
+</div>
+
+<p>Funciona como <code>printf</code>, pero en lugar de mostrar el texto en pantalla, lo guarda en una variable (<code>destino</code>). Devuelve el número de caracteres guardados.</p>
+
+<p>El ejemplo anterior de concatenación se puede simplificar con <code>sprintf</code>:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char nombre_completo[50];
+    char nombre[] = "Gorka";
+    char apellido[] = "Urrutia";
+
+    sprintf(nombre_completo, "%s %s", nombre, apellido);
+    printf("El nombre completo es: %s.\n", nombre_completo);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Con <code>sprintf</code> se aplican todas las reglas y formatos que funcionan con <code>printf</code>.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="strcmp"><h3>strcmp</h3></a>
+
+<div class="ejemplo">
+<pre>
+#include &lt;string.h&gt;
+
+int strcmp(const char *cadena1, const char *cadena2);
+</pre>
+</div>
+
+<p>Compara <code>cadena1</code> y <code>cadena2</code>. Devuelve:</p>
+
+<ul>
+    <li>0 si son iguales</li>
+    <li>número negativo si <code>cadena1</code> va antes que <code>cadena2</code></li>
+    <li>número positivo si <code>cadena1</code> va después que <code>cadena2</code></li>
+</ul>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char nombre1[] = "Gorka";
+    char nombre2[] = "Pedro";
+
+    printf("%i\n", strcmp(nombre1, nombre2));
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="mayus"><h3>toupper() y tolower() - Convertir a mayúsculas y minúsculas</h3></a>
+
+<p>La función <code>tolower()</code> convierte una cadena a minúsculas:</p>
+<div class="ejemplo"><pre>char *tolower(char *cadena);</pre></div>
+
+<p>La función <code>toupper()</code> hace lo contrario, convierte una cadena a mayúsculas:</p>
+<div class="ejemplo"><pre>char *toupper(char *cadena);</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="entrada"><h2>Entrada de cadenas por teclado (scanf y gets)</h2></a>
+
+<ul>
+    <li><a href="#scanf">scanf</a></li>
+    <li><a href="#gets">gets</a></li>
+    <li><a href="#buffer">Qué son los buffer y cómo funcionan</a></li>
+    <li><a href="#getchar">getchar</a></li>
+</ul>
+
+<br>
+<a name="scanf"><h3>scanf</h3></a>
+
+<p>Ya conocemos <code>scanf</code> para números, ahora veremos su uso con cadenas.</p>
+
+<p>Scanf almacena en memoria lo que escribimos. Al pulsar ENTER analiza el formato y lo guarda en la variable indicada.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char cadena[30];
+
+    printf("Escribe una palabra: ");
+    fflush(stdout);
+    scanf("%s", cadena);
+    printf("He guardado: \"%s\" \n", cadena);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Ejemplo de ejecución:</p>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: hola
+He guardado: "hola"
+</pre></div>
+
+<p>Si introducimos "hola amigos":</p>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: hola amigos
+He guardado: "hola"
+</pre></div>
+
+<p>Scanf solo toma la primera palabra, los espacios separan variables.</p>
+
+<p>Para limitar el número de caracteres introducidos usamos, por ejemplo, %5s:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char cadena[6];
+
+    printf("Escribe una palabra: ");
+    fflush(stdout);
+    scanf("%5s", cadena);
+    printf("He guardado: \"%s\" \n", cadena);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si introducimos hasta 5 letras, se guarda correctamente:</p>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: Gorka
+He guardado: "Gorka"
+</pre></div>
+
+<p>Si la palabra supera 5 letras, solo se guardarán los primeros 5 caracteres.</p>
+
+<div class="ejemplo">
+<pre>
+Escribe una palabra: Juanjo
+He guardado: "Juanj"
+</pre>
+</div>
+
+<p>Scanf tiene más posibilidades; por ejemplo, podemos controlar qué caracteres queremos aceptar. Supongamos que solo queremos coger letras mayúsculas:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char cadena[30];
+
+    printf("Escribe una palabra: ");
+    fflush(stdout);
+    scanf("%[A-Z]s", cadena);
+    printf("He guardado: \"%s\" \n", cadena);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Ejemplos de ejecución:</p>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: Hola
+He guardado: "H"
+</pre></div>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: HOLA
+He guardado: "HOLA"
+</pre></div>
+
+<div class="ejemplo"><pre>
+Escribe una palabra: AMigOS
+He guardado: "AM"
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="gets"><h3>gets</h3></a>
+
+<p>La función <code>gets()</code> permite introducir frases completas, incluyendo espacios.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+char *gets(char *buffer);
+</pre>
+</div>
+
+<p>Almacena lo que tecleamos en <code>buffer</code> hasta pulsar ENTER. Añade automáticamente un '\0' al final y devuelve un puntero a <code>buffer</code>. Si no se introduce nada, devuelve NULL.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char cadena[30];
+    char *p;
+
+    printf("Escribe una palabra: ");
+    fflush(stdout);
+    p = gets(cadena);
+    if (p) 
+        printf("He guardado: \"%s\" \n", cadena);
+    else 
+        printf("No he guardado nada!\n");
+    
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Esta función es peligrosa porque no comprueba si nos pasamos del espacio reservado (29 letras + '\0').</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="buffer"><h3>Qué son los buffer y cómo funcionan</h3></a>
+
+<p>El buffer almacena temporalmente los caracteres que vamos escribiendo antes de procesarlos.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char ch;
+    char nombre[20], apellido[20], telefono[10];
+
+    printf("Escribe tu nombre: ");
+    scanf("%[A-Z]s", nombre);
+    printf("Lo que recogemos del scanf es: %s\n", nombre);
+    printf("Lo que había quedado en el buffer: ");
+    while ((ch = getchar()) != '\n')
+        printf("%c", ch);
+    
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<div class="ejemplo"><pre>
+Escribe tu nombre: GORka
+Lo que recogemos del scanf es: GOR
+Lo que había quedado en el buffer: ka
+</pre></div>
+
+<p>Cuidado con scanf al combinarlo con otras funciones de entrada:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char nombre[20], apellido[20], telefono[10];
+
+    printf("Escribe tu nombre: ");
+    scanf("%s", nombre);
+
+    printf("Escribe tu apellido: ");
+    gets(apellido);  // Puede leer datos del buffer restante
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+
+<br>
+<a name="getchar"><h3>getchar</h3></a>
+
+<p>La función <code>getchar()</code> nos permite leer un solo carácter desde el teclado.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main() {
+    char c;
+
+    printf("Introduce un carácter: ");
+    c = getchar();
+    printf("El carácter introducido es: '%c'\n", c);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="punteros"><h2>Recorrer cadenas con punteros</h2></a>
+
+<p>Las cadenas se pueden recorrer de forma similar a las matrices, usando punteros.</p>
+
+<p>Ejemplo: Contar espacios y letras 'e' en una cadena.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char cadena[] = "Gorka es un tipo estupendo";
+    char *p;
+    int espacios = 0, letras_e = 0;
+
+    p = cadena;
+    while (*p != '\0') {
+        if (*p == ' ') espacios++;
+        if (*p == 'e') letras_e++;
+        p++;
+    }
+
+    printf("En la cadena \"%s\" hay:\n", cadena);
+    printf("  %i espacios\n", espacios);
+    printf("  %i letras e\n", letras_e);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Para recorrer la cadena necesitamos un puntero <code>p</code> de tipo <code>char</code>.  
+Hacemos que apunte al inicio de la cadena (<code>p = cadena</code>).  
+El valor de <code>*p</code> sería el primer carácter. La condición del bucle comprueba que no hemos llegado al final de la cadena (<code>*p != '\0'</code>).</p>
+
+<p>Dentro del bucle podemos comprobar caracteres y actualizar variables según necesitemos. Es importante inicializar el puntero y asegurarse de incrementarlo (<code>p++</code>) para no crear un bucle infinito.</p>
+
+<p>También podemos usar <code>while(!*p)</code>, que es equivalente a <code>(*p != '\0')</code>.</p>
+
+<p>Ejemplo: Sustituir espacios por guiones.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+int main() {
+    char cadena[] = "Gorka es un tipo estupendo";
+    char *p;
+
+    p = cadena;
+    while (*p != '\0') {
+        if (*p == ' ') *p = '-';
+        p++;
+    }
+
+    printf("La cadena queda: \"%s\" \n", cadena);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<div class="ejemplo"><pre>
+La cadena queda: "Gorka-es-un-tipo-estupendo"
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="arrays"><h2>Arrays de cadenas</h2></a>
+
+<p>Un array de cadenas nos permite agrupar varios mensajes o textos relacionados. Por ejemplo, todos los mensajes de error de un programa. Para acceder a cada mensaje basta con usar su índice.</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+#include &lt;stdlib.h&gt;
+
+int error(int errnum) {
+    char *errores[] = {
+        "No se ha producido ningún error",
+        "No hay suficiente memoria",
+        "No hay espacio en disco",
+        "Me he cansado de trabajar"
+    };
+
+    printf("Error número %i: %s.\n", errnum, errores[errnum]);
+    exit(-1);
+}
+
+int main() {
+    error(2);
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>El resultado será:</p>
+
+<div class="ejemplo">
+<pre>
+Error número 2: No hay espacio en disco.
+</pre>
+</div>
+
+<p>Un array de cadenas es en realidad un array de punteros a cadenas.  
+El primer elemento ("No se ha producido ningún error") tiene un espacio reservado en memoria, y <code>errores[0]</code> apunta a ese espacio.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="ordenar"><h2>Ordenar un array de cadenas</h2></a>
+
+<p>Vamos a ver un sencillo ejemplo de ordenación de cadenas. En este ejemplo tenemos que ordenar una serie de dichos populares:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;string.h&gt;
+
+#define ELEMENTOS 5
+
+int main() {
+    char *dichos[ELEMENTOS] = {
+        "La avaricia rompe el saco",
+        "Más Vale pájaro en mano que ciento volando",
+        "No por mucho madrugar amanece más temprano",
+        "Año de nieves, año de bienes",
+        "A caballo regalado no le mires el diente"
+    };
+
+    char *temp;
+    int i, j;
+
+    printf("Lista desordenada:\n");
+    for(i = 0; i &lt; ELEMENTOS; i++)
+        printf("  %s.\n", dichos[i]);
+
+    /* Método de burbuja */
+    for(i = 0; i &lt; ELEMENTOS-1; i++)
+        for(j = i+1; j &lt; ELEMENTOS; j++)
+            if(strcmp(dichos[i], dichos[j]) &gt; 0) {
+                temp = dichos[i];
+                dichos[i] = dichos[j];
+                dichos[j] = temp;
+            }
+
+    printf("Lista ordenada:\n");
+    for(i = 0; i &lt; ELEMENTOS; i++)
+        printf("  %s.\n", dichos[i]);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Este método se conoce como <b>método de burbuja</b>.</p>
+
+<p><b>Cómo funciona el programa:</b></p>
+<ol>
+    <li>Tomamos el primer elemento del array y lo comparamos con todos los siguientes. Si alguno es anterior, los intercambiamos. Al final de esta primera pasada, el primer elemento queda en su posición correcta.</li>
+    <li>Luego tomamos el segundo elemento y lo comparamos con los siguientes, realizando los intercambios necesarios. Paso a paso, cada elemento se posiciona correctamente.</li>
+</ol>
+
+<p>Para mayor claridad, podemos representar el proceso usando solo la primera letra de cada cadena (excepto "Año de nieves..." que se usa como AÑ) y así visualizar cómo se reorganizan:</p>
+
+<div class="ejemplo">
+<pre>
+   0    1    2    3    3'   4    4'   5    6    6'   7    7'   8    8'   9    9'   10  10'
+1  L    L    L    L    AÑ   AÑ   A
+2  M    M    M    M    M    M    M    M    M    L    L    AÑ
+3  N    N    N    N    N    N    N    N    N    N    M    M    L
+4  AÑ   AÑ   AÑ   AÑ    L    L    L    L    L    M    M    M    N    N
+5  A    A    A    A    A    AÑ   AÑ   AÑ   AÑ   L    L    L    M    M    N
+</pre>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<br>
+<a name="ejercicios"><h2>Ejercicios</h2></a>
+
+<!-- Ejercicio 1 -->
+<p><b><u>Ejercicio 1:</u></b> Crear un programa que tome una frase e imprima cada palabra en una línea:</p>
+
+<pre>
+Introduzca una frase: <b>La programación en C es divertida</b>
+Resultado:
+La
+programación
+en
+C
+es
+divertida
+</pre>
+
+<p><u><b>Solución</b></u>:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    char frase[100];
+    int i = 0;
+
+    printf("Escriba una frase: ");
+    gets(frase);
+
+    printf("Resultado:\n");
+    while (frase[i] != '\0') {
+        if (frase[i] == ' ')
+            printf("\n");
+        else
+            printf("%c", frase[i]);
+        i++;
+    }
+
+    system("pause");
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<!-- Ejercicio 2 -->
+<p><b><u>Ejercicio 2:</u></b> Escribe un programa que después de introducir una palabra convierta alternativamente las letras a mayúsculas y minúsculas:</p>
+
+<pre>
+Introduce una palabra: <b>chocolate</b>
+Resultado: ChOcoLaTe
+</pre>
+
+<p><u><b>Solución</b></u>:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;ctype.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    char palabra[100];
+    int i = 0, j = 0;
+
+    printf("Escribe una palabra: ");
+    gets(palabra);
+
+    printf("Resultado:\n");
+    while (palabra[i] != '\0') {
+        if (j == 0)
+            printf("%c", toupper(palabra[i]));
+        else
+            printf("%c", tolower(palabra[i]));
+        j = 1 - j; // Alterna entre 0 y 1
+        i++;
+    }
+
+    printf("\n");
+    system("pause");
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<!-- Navegación -->
+<p class="barranavegacionabajo">
+    <a href="curso11.html">[Anterior]</a> 
+    <a href="cursoc13.html">[Siguiente]</a> 
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</BODY>
+
+<!-- InstanceEnd --></HTML>

@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="es"><!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>Curso de C - Redireccionamiento</title>
+<!-- InstanceEndEditable -->
+
+<meta charset="UTF-8">
+<meta name="description" content="Curso de C - Introducción">
+<meta name="keywords" content="Programación, Curso de C, C">
+<meta name="generator" content="Arachnophilia 3.5">
+<meta name="formatter" content="Arachnophilia 3.5">
+<meta name="author" content="Gorka Urrutia">
+<meta name="DC.Creator" content="Gorka Urrutia">
+<meta name="robots" content="noindex, nofollow">
+
+<link rel="stylesheet" href="cursoc18.css">
+
+<!-- InstanceBeginEditable name="head" -->
+<!-- Editable head area -->
+<!-- InstanceEndEditable -->
+</head>
+
+<body>
+<a name="arriba"></a>
+
+<!-- InstanceBeginEditable name="Titulo" -->
+<h1>Redireccionamiento</h1>
+<!-- InstanceEndEditable -->
+
+<p class="barranavegaciontop">
+<!-- InstanceBeginEditable name="BarraNavegacion" -->
+<a href="cursoc17.html">[Anterior]</a>
+<a href="cursoc19.html">[Siguiente]</a>
+<a href="index.html" target="_top">[Contenido]</a>
+<!-- InstanceEndEditable -->
+</p>
+
+<!-- InstanceBeginEditable name="Cuerpo" -->
+
+<a name="contenido"></a>
+<h2>Contenido</h2>
+
+<ul>
+    <li><a href="#quees" class="enlace">¿Qué es la redirección?</a></li>
+    <li><a href="#salida" class="enlace">Redireccionar la salida</a></li>
+    <li><a href="#salidaplus" class="enlace">Redireccionar la salida con &gt;&gt;</a></li>
+    <li><a href="#entrada" class="enlace">Redireccionar la entrada</a></li>
+    <li><a href="#freopen" class="enlace">Redireccionar desde el programa - freopen</a></li>
+    <li><a href="#ejercicios" class="enlace">Ejercicios</a></li>
+</ul>
+
+<a name="quees"></a>
+<h2>¿Qué es la redirección?</h2>
+
+<p>
+Cuando ejecutamos el comando <i>dir</i> se nos muestra el resultado en la pantalla.
+Sin embargo, podemos hacer que el resultado se guarde en un fichero haciendo:
+</p>
+
+<div class="ejemplo"><pre>
+dir > resultado.txt
+</pre></div>
+
+<p>
+De esta forma, el listado de directorios quedará guardado en el fichero <i>resultado.txt</i> y no se mostrará en la pantalla.
+</p>
+
+<p>
+Esto es lo que se llama <strong>redirección</strong>.
+En este ejemplo lo que hemos hecho ha sido redireccionar la salida utilizando "&gt;".
+</p>
+
+<p>
+La salida del programa se dirige hacia la salida estándar (stdout, standard output).  
+Normalmente, si no se especifica nada, la salida estándar es la pantalla.
+</p>
+
+<p>
+La entrada de datos al programa se hace desde la entrada estándar (stdin, standard input), que suele ser el teclado.
+</p>
+
+<p>
+Existe una tercera opción que es la salida de error estándar (stderr, standard error).  
+Aquí es donde se muestran los mensajes de error del programa.  
+Normalmente también es la pantalla.
+</p>
+
+<p>
+Stdin, stdout y stderr deben verse como ficheros:
+</p>
+
+<ul class="texto">
+<li>Si stdout es la pantalla, entonces lo que enviamos con printf aparece en el monitor.</li>
+<li>Si stdin es el teclado, podemos imaginar que lo que tecleamos va a un “fichero” que lee el programa.</li>
+</ul>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="salida"></a>
+<h2>Redireccionar la salida</h2>
+
+<p>
+Ya hemos visto cómo se redirecciona la salida con el comando <i>dir</i>.
+Ahora lo aplicaremos a un programa en C.
+</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+
+int main()
+{
+    char texto[100];
+
+    gets(texto);
+    do {
+       printf("%s\n", texto);
+       gets(texto);
+    } while (strcmp(texto, "salir") != 0);
+
+    fprintf(stderr, "El usuario ha tecleado 'salir'");
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+En este programa aparece una función nueva: <strong>fprintf</strong>.
+Esta función permite escribir en el fichero indicado.
+</p>
+
+<div class="ejemplo"><pre>
+int fprintf(FILE *fichero, const char *formato, ...);
+</pre></div>
+
+<p>
+Funciona igual que printf, pero permite especificar a qué fichero se escribe.
+En este caso <i>stderr</i>.
+</p>
+
+<p>
+Si ejecutamos el programa tendremos algo como esto:
+</p>
+
+<div class="ejemplo"><pre>
+<b>primera línea</b>
+primera línea
+<b>segunda</b>
+segunda
+<b>esto es la monda</b>
+esto es la monda
+<b>salir</b>
+El usuario ha tecleado 'salir'
+</pre></div>
+<p>Como vemos el programa repite lo que tecleamos.</p>
+
+<p>Si ahora utilizamos la redirección '<b>&gt; resultado.txt</b>' el resultado por pantalla será (en negrita lo que tecleamos nosotros):</p>
+
+<div class="ejemplo"><pre>
+<b>primera línea
+segunda
+esto es la monda
+salir</b>
+El usuario ha tecleado 'salir'
+</pre></div>
+
+<p>NOTA: Seguimos viendo el mensaje final (<i>El usuario ha tecleado 'salir'</i>) porque stderr sigue siendo la pantalla.</p>
+
+<p>Y se habrá creado un fichero llamado <i>resultado.txt</i> cuyo contenido será:</p>
+
+<div class="ejemplo"><pre>
+primera línea
+segunda
+esto es la monda
+</pre></div>
+
+<p>Si no hubiésemos usado stderr el mensaje final hubiese ido a stdout (y por lo tanto al fichero), así que no podríamos haberlo visto en la pantalla. Hubiera quedado en el fichero resultado.txt.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="salidaplus"></a>
+<h2>Redireccionar la salida con &gt;&gt;</h2>
+
+<p>Existe una forma de redireccionar la salida de forma que se añada a un fichero en vez de sobreescribirlo. Para ello debemos usar '&gt;&gt;' en vez de '&gt;'. Haz la siguiente prueba:</p>
+
+<div class="ejemplo"><pre>
+dir &gt; resultado.txt
+dir &gt;&gt; resultado.txt
+</pre></div>
+
+<p>Tendrás el listado del directorio dos veces en el mismo fichero. La segunda vez que llamamos al comando dir, si usamos &gt;&gt;, se añade al final del fichero.</p>
+
+<a name="aviso"></a>
+<h3>Aviso</h3>
+
+<p>Todo esto nos sirve como una introducción al mundo de los ficheros, pero puede no ser la forma más cómoda para trabajar con ella (aunque como hemos visto es muy sencilla). El tema de los ficheros lo veremos más a fondo en el siguiente capítulo.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="entrada"></a>
+<h2>Redireccionar la entrada</h2>
+
+<p>Ahora vamos a hacer algo curioso. Vamos a crear un fichero llamado <i>entrada.txt</i> y vamos a usarlo como entrada de nuestro programa. Vamos a redireccionar la entrada al fichero entrada.txt. El fichero entrada.txt debe contener lo siguiente:</p>
+
+<div class="ejemplo"><pre>
+Esto no lo he tecleado yo.
+Se escribe sólo.
+Qué curioso.
+salir
+</pre></div>
+
+<p>Es importante la última línea 'salir' porque si no podemos tener unos resultados curiosos (en mi caso una sucesión infinita de 'Qué curioso.').</p>
+
+<p>Para cambiar la entrada utilizamos el símbolo '&lt;'. Si nuestro programa lo hemos llamado <b>stdout.c</b> haremos:</p>
+
+<div class="ejemplo"><pre>
+# stdout &lt; entrada.txt
+</pre></div>
+
+<p>y tendremos:</p>
+
+<div class="ejemplo"><pre>
+primera línea
+segunda
+esto es la monda
+El usuario ha tecleado 'salir'
+</pre></div>
+
+<p>Increíble, hemos escrito todo eso sin tocar el teclado. Lo que sucede es que el programa toma los datos del fichero entrada.txt en vez del teclado. Cada vez que encuentra un salto de línea (el final de una línea) es equivalente a cuando pulsamos el 'Enter'.</p>
+
+<p>Podemos incluso hacer una doble redirección: Tomaremos como entrada <i>entrada.txt</i> y como salida <i>resultado.txt</i>:</p>
+
+<div class="ejemplo"><pre>
+stdout &lt; entrada.txt &gt; resultado.txt
+</pre></div>
+
+<p>NOTA: Cambiando el orden también funciona:</p>
+
+<div class="ejemplo"><pre>
+stdout &gt; resultado.txt &lt; entrada.txt
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="freopen"></a>
+<h2>Redireccionar desde el programa - freopen</h2>
+
+<p>Existe una forma de cambiar la salida estándar desde el propio programa. Esto se puede conseguir utilizando la función <strong>freopen</strong>:</p>
+
+<div class="ejemplo"><pre>
+FILE *freopen(const char *nombre_fichero, const char *modo, FILE *fichero);
+</pre></div>
+<p>Esta función hace que el fichero al que apunta <i>fichero</i> se cierre y se abra pero apuntando a un nuevo fichero llamado <i>nombre_fichero</i>. Para redireccionar la salida con este método podemos hacer:</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+
+int main()
+    {
+    char texto[100];
+
+    <b>freopen( "resultado.txt","wb",stdout );</b>
+    gets(texto);
+    do {
+       printf( "%s\n",texto );
+       gets(texto);
+       } while ( strcmp(texto, "salir") != 0 );
+    fprintf( stderr, "El usuario ha tecleado 'salir'" );
+    }
+</pre></div>
+
+<p>En este programa la función <strong>freopen</strong> cierra el fichero <i>stdout</i>, que es la pantalla, y lo abre apuntando al fichero <i>resultado.txt</i>. Ya veremos esta función más adelante.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<!-- InstanceEndEditable --> 
+<p class="barranavegacionabajo"><!-- InstanceBeginEditable name="PieNavegacion" --> 
+<a href="cursoc17.html">[Anterior]</a> <a href="cursoc19.html">[Siguiente]</a> 
+  <a href="index.html" target="_top">[Contenido]</a>
+<!-- InstanceEndEditable --></p>
+</body>
+
+<!-- InstanceEnd --></html>

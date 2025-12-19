@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curso de C - Arrays Multidimensionales</title>
+    <meta name="description" content="Curso de C - Introducción a arrays multidimensionales">
+    <meta name="keywords" content="Programación, Curso de C, C, Arrays Multidimensionales">
+    <meta name="author" content="Gorka Urrutia">
+    <link rel="stylesheet" href="cursoc11.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<h1>Arrays Multidimensionales</h1>
+
+<p class="barranavegaciontop">
+    <a href="cursoc10.html">[Anterior]</a> 
+    <a href="cursoc12.html">[Siguiente]</a> 
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<a name="contenido"></a>
+<h2>Contenido del Capítulo:</h2>
+<ul>
+<li><a href="#intro">Introducción, ¿Qué es un array bidimensional?</a></li>
+<li><a href="#inicializar">Inicializar un array multidimensional</a></li>
+<li><a href="#recorrer">Recorrer un array multidimensional</a></li>
+<li><a href="#punteros">Punteros a arrays multidimensionales</a></li>
+<li><a href="#funciones">Pasar un array multidimensional a una función</a></li>
+<li><a href="#ejercicios">Ejercicios</a></li>
+</ul>
+
+<hr>
+
+<a name="intro"></a>
+<h2>¿Qué es un array bidimensional?</h2>
+
+<p>Cuando necesitamos muchas variables del mismo tipo, un array unidimensional nos ayuda, pero si queremos almacenar información más compleja, como las temperaturas de toda una semana, necesitamos arrays multidimensionales.</p>
+
+<p>Ejemplo de solución poco práctica con arrays unidimensionales:</p>
+
+<pre class="ejemplo">
+#include &lt;stdio.h&gt;
+
+int main() {
+    int temp_dia1[24];
+    int temp_dia2[24];
+    int temp_dia3[24];
+    ...
+    int temp_dia7[24];
+
+    float media = 0;
+    int hora;
+
+    for(hora = 0; hora &lt; 24; hora++) {
+        printf("Temperatura de las %i el día 1: ", hora);
+        scanf("%i", &temp_dia1[hora]);
+        ...
+        printf("Temperatura de las %i el día 7: ", hora);
+        scanf("%i", &temp_dia7[hora]);
+        media += temp_dia1[hora] + ... + temp_dia7[hora];
+    }
+
+    media = media / 24 / 7;
+    printf("\nLa temperatura media de toda la semana es %f\n", media);
+    return 0;
+}
+</pre>
+<p><b>Nota:</b> Los puntos suspensivos (...) son solo para abreviar; no se pueden usar en un programa real.</p>
+
+<p>Para declarar un array bidimensional:</p>
+<pre>tipo_de_dato nombre_del_array[filas][columnas];</pre>
+
+<p>Ejemplo práctico con array bidimensional:</p>
+
+<pre class="ejemplo">
+#include &lt;stdio.h&gt;
+#define DIAS 7
+#define HORAS 24
+
+int main() {
+    int temp[DIAS][HORAS];
+    float media = 0;
+    int dia, hora;
+
+    for(dia = 0; dia &lt; DIAS; dia++) {
+        for(hora = 0; hora &lt; HORAS; hora++) {
+            printf("Temperatura de las %d el día %d: ", hora, dia);
+            scanf("%i", &temp[dia][hora]);
+            media += temp[dia][hora];
+        }
+    }
+
+    media = media / HORAS / DIAS;
+    printf("\nLa temperatura media de toda la semana es %f\n", media);
+    return 0;
+}
+</pre>
+
+<p>También se pueden crear arrays con más dimensiones:</p>
+<pre>int temp[MESES][DIAS][HORAS];</pre>
+
+<a name="inicializar"></a>
+<h2>Inicializar un array multidimensional</h2>
+
+<p>Se puede dar valores iniciales agrupando cada fila entre llaves {}:</p>
+
+<pre>
+int temperaturas[3][5] = {
+    { 15, 17, 20, 25, 10 },
+    { 18, 20, 21, 23, 18 },
+    { 12, 17, 23, 29, 16 }
+};
+</pre>
+
+<p>Formato general:</p>
+<pre>
+int variable[filas][columnas] = {
+    { fila 1 },
+    { fila 2 },
+    ... ,
+    { fila n },
+};
+</pre>
+
+<a name="ejercicios"></a>
+<h2>Ejercicios</h2>
+
+<p><b><u>Ejercicio 1:</u></b></p>
+<p>Solución: Implementar un array 2D para almacenar y calcular la media semanal de temperaturas.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+    <a href="cursoc10.html">[Anterior]</a>
+    <a href="cursoc12.html">[Siguiente]</a>
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</body>
+</html>

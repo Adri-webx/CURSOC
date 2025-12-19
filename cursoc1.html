@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Curso de C - Introducción</title>
+  <meta name="description" content="Curso de C - Introducción">
+  <meta name="keywords" content="Programación, Curso de C, C">
+  <meta name="author" content="Gorka Urrutia">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="hacker.css">
+</head>
+<body class="scanlines">
+<a name="arriba"></a>
+
+<main class="container">
+  <h1 class="glitch" data-text="Introducción">Introducción</h1>
+
+  <nav class="nav-terminal">
+    <p>
+      <a href="index.html" class="nav-item">> anterior</a>
+      <a href="cursoc2.html" class="nav-item">> siguiente</a>
+      <a href="index.html" target="_top" class="nav-item">> contenido</a>
+    </p>
+  </nav>
+
+  <section class="panel">
+    <h2 class="section-title">Contenido del capítulo</h2>
+    <ul class="index-list">
+      <li><a href="#acercade">Sobre el curso</a></li>
+      <li><a href="#donde">Dónde encontrar el curso</a></li>
+      <li><a href="#resolver">Cómo resolver tus dudas</a></li>
+      <li><a href="#lenguajec">El lenguaje C</a></li>
+      <li><a href="#peculiaridades">Peculiaridades de C</a></li>
+      <li><a href="#compiladores">Compiladores</a></li>
+      <li><a href="#editor">El editor</a></li>
+      <li>
+        <a href="#primer">El primer programa: <i>Hola Mundo</i></a>
+        <ul class="subindex-list">
+          <li><a href="#como">Cómo se hace?</a></li>
+          <li><a href="#nota">Nota adicional sobre comentarios.</a></li>
+        </ul>
+      </li>
+      <li><a href="#creacion">La creación de un programa paso a paso</a></li>
+      <li><a href="#hacer">¿Qué sabemos hacer?</a></li>
+      <li><a href="#ejercicios">Ejercicios</a></li>
+    </ul>
+  </section>
+
+  <section id="acercade" class="panel">
+    <h2 class="section-title">Sobre el curso</h2>
+    <p>Este es un curso para principiantes así que intentaré que no haga falta ningún
+    conocimiento anterior para seguirlo. Muchos otros cursos suponen conocimientos
+    previos pero eso no sucederá aquí. Si tienes alguna duda consulta en la sección
+    Cómo resolver dudas más abajo.</p>
+    <p>En cuanto al formato del curso los capítulos más recientes están escritos usando
+    html dinámico, lo que me permite cambiar el estilo más cómodamente. Si tu navegador
+    no lo soporta también podrás ver el curso, aunque tendrá un aspecto diferente
+    (el contenido por supuesto será el mismo).</p>
+    <p>Algunos capítulos tienen apartados dedicados a algún Sistema Operativo en concreto
+    y está indicado en el título entre paréntesis. Por ejemplo en el Capítulo 2
+    hay un apartado titulado 'Gotoxy: Posicionando el cursor (DOS)'. El DOS entre
+    paréntesis indica que sólo tiene validez en DOS.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="lenguajec" class="panel">
+    <h2 class="section-title">El lenguaje C</h2>
+    <p>El lenguaje <span class="letraC">C</span> es uno de los más rápidos y potentes
+      que hay hoy en día. Algunos dicen que está desfasado y que el futuro
+      es Java. No sé si tendrá futuro pero está claro que presente sí tiene. No hay
+      más que decir que el sistema operativo Linux está desarrollado en <span class="letraC">C</span>
+      en su práctica totalidad. Así que creo que no sólo no perdemos nada aprendiéndolo
+      sino que ganamos mucho. Para empezar nos servirá como base para aprender C++
+      e introducirnos en el mundo de la programación Windows. Si optamos por Linux
+      existe una biblioteca llamada gtk (o librería, como prefieras) que permite desarrollar
+      aplicaciones estilo windows con C.</p>
+    <p>No debemos confundir <span class="letraC">C</span> con C++, que no son lo mismo.
+      Se podría decir que C++ es una extensión de C. Para empezar en C++ conviene
+      tener una sólida base de C.</p>
+    <p>Existen otros lenguajes como Visual Basic que son muy sencillos de aprender
+      y de utilizar. Nos dan casi todo hecho. Pero cuando queremos hacer algo complicado
+      o que sea rápido debemos recurrir a otros lenguajes (c++, delphi,...).</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="peculiaridades" class="panel">
+    <h2 class="section-title">Peculiaridades de C</h2>
+    <p>Una de las cosas importantes de <span class="letraC">C</span> que debes recordar
+      es que es <i>Case Sensitive</i>. Es decir
+      que para <span class="letraC">C</span> no es lo mismo escribir <var>Printf</var>
+      que <var>printf</var>.</p>
+    <p>Conviene indicar también que las instrucciones se separan por “;”.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="compiladores" class="panel">
+    <h2 class="section-title">Compiladores de C</h2>
+    <p>Un compilador es un programa que convierte nuestro código fuente en un programa
+      ejecutable. El ordenador trabaja con 0 y 1. Si escribiéramos un programa en el lenguaje
+      del ordenador nos volveríamos locos. Para eso están lenguajes como el C. Nos
+      permiten escribir un programa de manera que sea fácil entenderlo por una persona
+      (el <b>código fuente</b>). Luego es el compilador el que se encarga de convertirlo
+      al complicado idioma de un ordenador.</p>
+    <p>En la práctica a la hora de crear un programa nosotros escribimos el código
+      fuente, en nuestro caso en C, que normalmente será un fichero de texto normal
+      y corriente que contiene las instrucciones de nuestro programa. Luego se lo
+      pasamos al compilador y este se encarga de convertirlo en un programa.</p>
+    <p>Si tenemos el código fuente podemos modificar el programa tantas veces como
+      queramos (sólo tenemos que volver a compilarlo), pero si tenemos el ejecutable
+      final no podremos cambiar nada (realmente sí se puede pero es mucho más complicado
+      y requiere más conocimientos).</p>
+    <p>Los compiladores que usaremos serán gratuitos.
+      Si vas a programar en Windows te recomiendo usar el Dev-C++, de fácil
+      instalación y manejo. También recomiendo usar el <a href="http://www.delorie.com/djgpp/">DJGPP</a>
+      para MS-Dos y Windows y el GNU <span class="letraC">C</span> (<a href="http://gcc.gnu.org">gcc.gnu.org</a>) para
+      Linux.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="editor" class="panel">
+    <h2 class="section-title">El editor</h2>
+    <p>El compilador en sí mismo sólo es un programa que traduce nuestro código fuente
+      y lo convierte en un ejecutable. Para escribir nuestros programas necesitamos
+      un editor. La mayoría de los compiladores al instalarse incorporan ya un editor;
+      es el caso de los conocidos Turbo C, Borland C, Visual C++,... Pero otros no
+      lo traen por defecto. No debemos confundir por tanto el editor con el compilador.
+      Estos editores suelen tener unas características que nos facilitan mucho el
+      trabajo: permiten compilar y ejecutar el programa directamente, depurarlo (corregir
+      errores), gestionar complejos proyectos,...</p>
+    <p>Si nuestro compilador no trae editor la solución más simple en MS-Dos puede
+      ser usar el edit, en Windows el notepad. Pero no son más que editores sin ninguna
+      otra funcionalidad. Otra posibilidad es un entorno de desarrollo llamado RHIDE,
+      un programa muy útil que automatiza muchas de las tareas del programador (del
+      estilo del Turbo <span class="letraC">C</span> y Turbo Pascal). Si queremos
+      una herramienta muy avanzada podemos usar Emacs, que es un editor muy potente,
+      aunque para algunos puede parecer muy complicado. Estos
+      dos programas están disponibles tanto en Linux como en MS-Dos.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="primer" class="panel">
+    <h2 class="section-title">El primer programa: <i>Hola Mundo</i></h2>
+    <p>En un alarde de originalidad vamos a hacer nuestro primer programa: hola mundo.
+      Nadie puede llegar muy lejos en el mundo de la programación sin haber empezado
+      su carrera con este original y funcional programa:</p>
+
+  <div class="code-block">
+<pre><code>#include &lt;stdio.h&gt;
+
+int main() {
+    printf("Hola mundo\n");
+    return 0;
+}
+</code></pre>
+
+</div>
+
+    <div class="nota terminal-note">
+      <p><b>Nota:</b> En Windows, si la consola se cierra muy rápido, añade antes de return 0;:</p>
+      <pre><code>system("PAUSE");</code></pre>
+      <p>Si no funciona, prueba <code>getch();</code></p>
+    </div>
+
+    <p>Este programa sólo imprime:</p>
+
+    <div class="resultado output-block">
+      <pre>Hola mundo</pre>
+    </div>
+
+    <p>Comentarios línea por línea:</p>
+
+    <div class="ejemplo code-inline"><pre>#include &lt;stdio.h&gt;</pre></div>
+    <p>Directiva que incluye la cabecera donde está definida <code>printf</code>.</p>
+
+    <div class="ejemplo code-inline"><pre>int main()</pre></div>
+    <p>Función principal. Devuelve un entero.</p>
+
+    <div class="ejemplo code-inline"><pre>{</pre></div>
+    <p>Inicio del bloque de la función.</p>
+
+    <div class="ejemplo code-inline"><pre>/* Aquí va el cuerpo del programa */</pre></div>
+    <p>Comentario: no se ejecuta, describe el código.</p>
+
+    <div class="ejemplo code-inline"><pre>printf("Hola mundo\n");</pre></div>
+    <p>Imprime el mensaje y hace salto de línea con <code>\n</code>.</p>
+
+    <div class="ejemplo code-inline"><pre>return 0;</pre></div>
+    <p>Termina la función sin errores.</p>
+
+    <div class="ejemplo code-inline"><pre>}</pre></div>
+    <p>Fin del programa.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="como" class="panel">
+    <h2 class="section-title">¿Cómo se hace?</h2>
+    <p>Crea el código fuente y guárdalo como <i>primero.c</i>. Compila con las opciones de tu IDE:
+      “compile”, “make” o “build”.</p>
+    <p>En DJGPP desde línea de comandos:</p>
+    <div class="ejemplo code-block">
+<pre><code>gcc -c primero.c -o primero.exe</code></pre>
+    </div>
+    <p>En RHIDE: CTRL+F9.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="creacion" class="panel">
+    <h2 class="section-title">La creación de un programa paso a paso</h2>
+    <p>En esta sección explicaré el proceso completo, desde la edición hasta el ejecutable final.</p>
+    <p>Todavía no está disponible.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="nota" class="panel">
+    <h2 class="section-title">Nota adicional sobre los comentarios</h2>
+    <p>No se pueden poner dentro de una instrucción. Ejemplo incorrecto:</p>
+    <div class="ejemplo code-block">
+<pre><code>pri/* Esto es un comentario */ntf("Hola mundo");   // GARRAFAL</code></pre>
+    </div>
+    <p>Ejemplo válido (poco elegante):</p>
+    <div class="ejemplo code-block">
+<pre><code>printf(/* Esto es un comentario */ "Hola mundo");</code></pre>
+    </div>
+    <p>Otro ejemplo válido:</p>
+    <div class="ejemplo code-block">
+<pre><code>printf("Hola/* Esto es un comentario */ mundo");</code></pre>
+    </div>
+    <p>Se imprimirá:</p>
+    <div class="resultado output-block">
+      <pre>Hola /* Esto es un comentario */ mundo</pre>
+    </div>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="hacer" class="panel">
+    <h2 class="section-title">¿Qué sabemos hacer?</h2>
+    <p>Por ahora sólo compilar y ejecutar ejemplos básicos. Pronto subiremos de nivel.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+
+  <section id="ejercicios" class="panel">
+    <h2 class="section-title">Ejercicios</h2>
+    <p>Busca los errores:</p>
+    <div class="ejemplo code-block">
+<pre><code>int main()
+{
+  /* Aquí va el cuerpo del programa */
+  Printf("Hola mundo\n");
+  return 0;
+}</code></pre>
+    </div>
+    <p>Solución: falta <code>#include &lt;stdio.h&gt;</code> y <code>Printf</code> debe ser <code>printf</code>.</p>
+    <p class="volver"><a href="#arriba">[Arriba]</a></p>
+  </section>
+</main>
+
+<footer class="footer-terminal">
+  <p>
+    <a href="cursoc.html" class="nav-item">> anterior</a>
+    <a href="cursoc2.html" class="nav-item">> siguiente</a>
+    <a href="index.html" target="_top" class="nav-item">> contenido</a>
+  </p>
+</footer>
+ 
+
+
+<!-- Scripts hacker -->
+<script>
+  // efecto escritura en el título
+  const text = "Introducción";
+  let i = 0;
+  function typeWriter() {
+    if (i < text.length) {
+      document.getElementById("intro").innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeWriter, 150);
+    }
+  }
+  typeWriter();
+
+  // efecto Matrix rain
+  const canvas = document.getElementById("matrix");
+  const ctx = canvas.getContext("2d");
+  canvas.height = window.innerHeight;
+  canvas.width = window.innerWidth;
+
+  const letters = "01";
+  const fontSize = 14;
+  const columns = canvas.width / fontSize;
+  const drops = Array(Math.floor(columns)).fill(1);
+
+  function draw() {
+    ctx.fillStyle = "rgba(0,0,0,0.05)";
+    ctx.fillRect(0,0,canvas.width,canvas.height);
+    ctx.fillStyle = "#0f0";
+    ctx.font = fontSize + "px monospace";
+    for(let i=0;i<drops.length;i++){
+      const text = letters[Math.floor(Math.random()*letters.length)];
+      ctx.fillText(text,i*fontSize,drops[i]*fontSize);
+      if(drops[i]*fontSize > canvas.height && Math.random()>0.975){
+        drops[i]=0;
+      }
+      drops[i]++;
+    }
+  }
+  setInterval(draw,33);
+</script>
+
+</body>
+</html>

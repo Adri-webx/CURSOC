@@ -1,0 +1,727 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+  <!-- InstanceBeginEditable name="doctitle" -->
+  <title>Curso de C - Estructuras</title>
+  <!-- InstanceEndEditable -->
+
+  <meta charset="UTF-8">
+  <meta name="description" content="Curso de C - Introducción">
+  <meta name="keywords" content="Programación, Curso de C, C">
+  <meta name="author" content="Gorka Urrutia">
+  <meta name="DC.Creator" content="Gorka Urrutia">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="generator" content="Arachnophilia 3.5">
+  <meta name="formatter" content="Arachnophilia 3.5">
+  <link rel="stylesheet" href="cursoc14.css">
+  <!-- InstanceBeginEditable name="head" -->
+  <!-- Editable head content -->
+  <!-- InstanceEndEditable -->
+</head>
+<body>
+  <a name="arriba"></a>
+
+  <!-- InstanceBeginEditable name="Titulo" -->
+  <h1>Estructuras</h1>
+  <!-- InstanceEndEditable -->
+
+  <p class="barranavegaciontop">
+    <!-- InstanceBeginEditable name="BarraNavegacion" -->
+    <a href="cursoc13.html">[Anterior]</a>
+    <a href="cursoc15.html">[Siguiente]</a>
+    <a href="index.html" target="_top">[Contenido]</a>
+    <!-- InstanceEndEditable -->
+  </p>
+
+  <!-- InstanceBeginEditable name="Cuerpo" -->
+  <a name="arriba"></a>
+  <a name="contenido"></a>
+
+  <h2>Contenido</h2>
+  <ul>
+    <li><a href="#estructuras" class="enlace">Estructuras</a></li>
+    <li><a href="#arrays" class="enlace">Arrays de estructuras</a></li>
+    <li><a href="#inicializar" class="enlace">Inicializar una estructura</a></li>
+    <li><a href="#punteros" class="enlace">Punteros a estructuras</a></li>
+    <li><a href="#puntarray" class="enlace">Punteros a arrays de estructuras</a></li>
+    <li><a href="#funciones" class="enlace">Paso de estructuras a funciones</a>
+      <ul>
+        <li><a href="#miembros" class="enlace">Pasar solo miembros</a></li>
+      </ul>
+    </li>
+    <li><a href="#anidadas" class="enlace">Estructuras dentro de estructuras (Anidadas)</a></li>
+    <!-- <li><a href="#ejercicios" class="enlace">Ejercicios</a></li> -->
+  </ul>
+
+  <a name="estructuras"></a>
+  <h2>Estructuras</h2>
+
+  <p>
+    Supongamos que queremos hacer una agenda con los números de teléfono de nuestros amigos. Necesitaríamos un array de cadenas para almacenar sus nombres, otro para sus apellidos y otro para sus números de teléfono. Esto puede hacer que el programa quede desordenado y difícil de seguir. Aquí es donde las estructuras nos ayudan.
+  </p>
+
+  <p>Para definir una estructura usamos el siguiente formato:</p>
+
+  <div class="ejemplo">
+    <pre>
+<b>struct</b> nombre_de_la_estructura <b>{</b>
+       <i>campos de estructura;</i>
+<b>};</b>
+    </pre>
+  </div>
+
+  <p>
+    NOTA: Es importante no olvidar el ';' del final, de lo contrario se pueden obtener errores extraños.
+  </p>
+
+  <p>
+    Para nuestro ejemplo podemos crear una estructura en la que almacenaremos los datos de cada persona. Vamos a crear una declaración de estructura llamada <var>amigo</var>:
+  </p>
+
+  <div class="ejemplo">
+    <pre>
+struct estructura_amigo {
+       char nombre[30];
+       char apellido[40];
+       char telefono[10];
+       char edad;
+};
+    </pre>
+  </div>
+
+  <p>
+    A cada elemento de esta estructura (nombre, apellido, teléfono) se le llama campo o <b>miembro</b>. (NOTA: He declarado <var>edad</var> como char porque no conozco a nadie con más de 127 años).
+  </p>
+
+  <p>Ahora ya tenemos definida la estructura, pero aún no podemos usarla. Necesitamos declarar una variable con esa estructura.</p>
+
+  <div class="ejemplo">
+    <pre>
+struct estructura_amigo amigo;
+    </pre>
+  </div>
+
+  <p>
+    Ahora la variable <var>amigo</var> es de tipo <var>estructura_amigo</var>. Para acceder al nombre de <var>amigo</var> usamos: <b>amigo.nombre</b>. A continuación, un ejemplo de aplicación de esta estructura. (NOTA: en este ejemplo los datos no se guardan en disco, así que cuando termina la ejecución del programa se pierden).
+  </p>
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+struct estructura_amigo {  /* Definimos la estructura <var>estructura_amigo</var> */
+       char nombre[30];
+       char apellido[40];
+       char telefono[10];
+       char edad;
+};
+
+struct estructura_amigo amigo;
+
+int main()
+{
+    printf("Escribe el nombre del amigo: ");
+    fflush(stdout);
+    scanf("%s", amigo.nombre);
+
+    printf("Escribe el apellido del amigo: ");
+    fflush(stdout);
+    scanf("%s", amigo.apellido);
+
+    printf("Escribe el número de teléfono del amigo: ");
+    fflush(stdout);
+    scanf("%s", amigo.telefono);
+
+    printf("El amigo %s %s tiene el número: %s.\n", amigo.nombre,
+           amigo.apellido, amigo.telefono);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Este ejemplo estaría mejor usando <code>fgets</code> en lugar de <code>scanf</code>, ya que puede haber nombres compuestos que <code>scanf</code> no captaría por los espacios.</p>
+
+<p>Se podría haber declarado directamente la variable <var>amigo</var>:</p>
+
+<div class="ejemplo">
+<pre>
+struct estructura_amigo {
+       char nombre[30];
+       char apellido[40];
+       char telefono[10];
+} amigo;
+</pre>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="arrays"></a>
+<h2>Arrays de estructuras</h2>
+
+<p>
+Supongamos ahora que queremos guardar la información de varios amigos. Con una variable de estructura solo podemos guardar los datos de uno. Para manejar los datos de más personas (al conjunto de todos los datos de cada persona se les llama REGISTRO) necesitamos declarar arrays de estructuras.
+</p>
+
+<p>¿Cómo se hace esto? Siguiendo nuestro ejemplo, vamos a crear un array de <var>ELEMENTOS</var> elementos:</p>
+
+<div class="ejemplo">
+<pre>
+struct estructura_amigo amigo[ELEMENTOS];
+</pre>
+</div>
+
+<p>
+Ahora necesitamos saber cómo acceder a cada elemento del array. La variable definida es <var>amigo</var>, por lo tanto para acceder al primer elemento usaremos <var>amigo[0]</var> y a su miembro <var>nombre</var>: <var>amigo[0].nombre</var>. Veámoslo en un ejemplo en el que se supone que tenemos que meter los datos de tres amigos:
+</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define ELEMENTOS 3
+
+struct estructura_amigo {
+       char nombre[30];
+       char apellido[40];
+       char telefono[10];
+       int edad;
+};
+
+struct estructura_amigo amigo[ELEMENTOS];
+
+int main()
+{
+    int num_amigo;
+
+    for(num_amigo = 0; num_amigo &lt; ELEMENTOS; num_amigo++)
+    {
+        printf("\nDatos del amigo número %i:\n", num_amigo + 1);
+        printf("Nombre: "); fflush(stdout);
+        fgets(amigo[num_amigo].nombre, sizeof(amigo[num_amigo].nombre), stdin);
+        printf("Apellido: "); fflush(stdout);
+        fgets(amigo[num_amigo].apellido, sizeof(amigo[num_amigo].apellido), stdin);
+        printf("Teléfono: "); fflush(stdout);
+        fgets(amigo[num_amigo].telefono, sizeof(amigo[num_amigo].telefono), stdin);
+        printf("Edad: "); fflush(stdout);
+        scanf("%i", &amigo[num_amigo].edad);
+        while(getchar() != '\n');  /* Vacía el buffer */
+    }
+
+    /* Ahora imprimimos sus datos */
+    for(num_amigo = 0; num_amigo &lt; ELEMENTOS; num_amigo++)
+    {
+        printf("El amigo %s ", amigo[num_amigo].nombre);
+        printf("%s tiene ", amigo[num_amigo].apellido);
+        printf("%i años ", amigo[num_amigo].edad);
+        printf("y su teléfono es el %s.\n", amigo[num_amigo].telefono);
+    }
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+IMPORTANTE: Quizás alguien se pregunte qué hace la línea <var>while(getchar()!='\n');</var>. Esta línea se usa para vaciar el buffer de entrada. Para más información consulta <a href="cursoc11.html#buffer">Qué son los buffer y cómo funcionan</a>.
+</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="inicializar"></a>
+<h2>Inicializar una estructura</h2>
+
+<p>
+A las estructuras se les pueden dar valores iniciales de manera análoga a como hacíamos con los arrays. Primero definimos la estructura y luego, cuando declaramos una variable como estructura, le damos el valor inicial que queramos. Esto no es obligatorio. Por ejemplo:
+</p>
+
+<div class="ejemplo">
+<pre>
+struct estructura_amigo amigo = {
+       "Juanjo",
+       "Lopez",
+       "592-0483",
+       30
+};
+</pre>
+</div>
+
+<p class="mini">NOTA: En algunos compiladores es posible que se exija poner antes de <code>struct</code> la palabra <em>static</em>.</p>
+
+<p>Por supuesto, cada campo debe tener el tipo de datos correcto. La definición de la estructura es:</p>
+
+<div class="ejemplo">
+<pre>
+struct estructura_amigo {
+       char nombre[30];
+       char apellido[40];
+       char telefono[10];
+       int edad;
+};
+</pre>
+</div>
+
+<p>
+Por lo tanto, el nombre ("Juanjo") debe ser una cadena de no más de 29 caracteres (hay que reservar un espacio para el símbolo '\0'), el apellido ("Lopez") una cadena de máximo 39 caracteres, el teléfono una de 9 y la edad debe ser de tipo <code>int</code>.
+</p>
+
+<p>Vamos a ver la inicialización de estructuras en acción:</p>
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    char telefono[10];
+    int edad;
+};
+
+struct estructura_amigo amigo = {
+    "Juanjo",
+    "Lopez",
+    "592-0483",
+    30
+};
+
+int main()
+{
+    printf("%s tiene ", amigo.apellido);
+    printf("%i años ", amigo.edad);
+    printf("y su teléfono es el %s.\n", amigo.telefono);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+También se puede inicializar un array de estructuras de la forma siguiente:
+</p>
+
+<div class="ejemplo">
+<pre>
+struct estructura_amigo amigo[] = {
+    {"Juanjo", "Lopez", "504-4342", 30},
+    {"Marcos", "Gamindez", "405-4823", 42},
+    {"Ana", "Martinez", "533-5694", 20}
+};
+</pre>
+</div>
+
+<p>
+En este ejemplo cada línea es un registro. Como sucedía en los arrays, si damos valores iniciales al array de estructuras no hace falta indicar cuántos elementos va a tener. En este caso la matriz tiene 3 elementos, que son los que le hemos pasado.
+</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="punteros"></a>
+<h2>Punteros a estructuras</h2>
+
+<p>
+Cómo no, también se pueden usar punteros con estructuras. Vamos a ver cómo funciona esto de los punteros con estructuras. Primero hay que definir la estructura de igual forma que antes. La diferencia está en que al declarar la variable de tipo estructura debemos ponerle el operador '<b>*</b>' para indicar que es un puntero.
+</p>
+
+<p>
+Es importante recordar que un puntero no debe apuntar a un lugar cualquiera; debemos darle una dirección válida donde apuntar. No podemos, por ejemplo, crear un puntero a estructura y meter los datos directamente mediante ese puntero, porque no sabemos dónde apunta y los datos se almacenarían en un lugar aleatorio.
+</p>
+
+<p>
+Para comprender cómo funcionan, nada mejor que un ejemplo. Este programa utiliza un puntero para acceder a la información de la estructura:
+</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    char telefono[10];
+    int edad;
+};
+
+struct estructura_amigo amigo = {
+    "Juanjo",
+    "Lopez",
+    "592-0483",
+    30
+};
+
+struct estructura_amigo *p_amigo;
+
+int main()
+{
+    p_amigo = &amp;amigo;
+    printf("%s tiene ", p_amigo-&gt;apellido);
+    printf("%i años ", p_amigo-&gt;edad);
+    printf("y su teléfono es el %s.\n", p_amigo-&gt;telefono);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+Al hacer la definición del puntero <var>p_amigo</var>, todo era igual que antes. <var>p_amigo</var> es un puntero a la estructura <var>estructura_amigo</var>. Dado que es un puntero, tenemos que indicarle dónde debe apuntar; en este caso, vamos a hacer que apunte a la variable <var>amigo</var>:
+</p>
+
+<div class="ejemplo">
+<pre>
+p_amigo = <b>&amp;</b>amigo;
+</pre>
+</div>
+
+<p>
+No debemos olvidar el operador <b>&amp;</b>, que significa "dame la dirección donde está almacenado...".
+</p>
+
+<p>
+Ahora queremos acceder a cada campo de la estructura. Antes lo hacíamos usando el operador '.', pero si se trabaja con punteros se debe usar el operador '<b>-&gt;</b>'. Este operador significa: "dame acceso al miembro ... del puntero ...".
+</p>
+
+<p>
+Ya sólo nos queda saber cómo podemos utilizar los punteros para introducir datos en las estructuras. Lo veremos en un ejemplo más adelante.
+</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    int edad;
+};
+
+struct estructura_amigo amigo, *p_amigo;
+
+int main()
+{
+    p_amigo = &amigo;
+
+    /* Introducimos los datos mediante punteros */
+    printf("Nombre: "); fflush(stdout);
+    fgets(p_amigo-&gt;nombre, sizeof(p_amigo-&gt;nombre), stdin);
+
+    printf("Apellido: "); fflush(stdout);
+    fgets(p_amigo-&gt;apellido, sizeof(p_amigo-&gt;apellido), stdin);
+
+    printf("Edad: "); fflush(stdout);
+    scanf("%i", &p_amigo-&gt;edad);
+
+    /* Mostramos los datos */
+    printf("El amigo %s ", p_amigo-&gt;nombre);
+    printf("%s tiene ", p_amigo-&gt;apellido);
+    printf("%i años.\n", p_amigo-&gt;edad);
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+NOTA: <var>p_amigo</var> es un puntero que apunta a la estructura <var>amigo</var>. Sin embargo, <var>p_amigo-&gt;edad</var> es una variable de tipo <code>int</code>. Por eso, al usar <code>scanf</code> tenemos que poner el <code>&amp;</code>.
+</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="puntarray"></a>
+<h2>Punteros a arrays de estructuras</h2>
+
+<p>
+Por supuesto, también podemos usar punteros con arrays de estructuras. La forma de trabajar es la misma; solo debemos asegurarnos de que el puntero inicialmente apunte al primer elemento y luego ir saltando al siguiente hasta llegar al último.
+</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define ELEMENTOS 3
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    char telefono[10];
+    int edad;
+};
+
+struct estructura_amigo amigo[] = {
+    {"Juanjo", "Lopez", "504-4342", 30},
+    {"Marcos", "Gamindez", "405-4823", 42},
+    {"Ana", "Martinez", "533-5694", 20}
+};
+
+struct estructura_amigo *p_amigo;
+
+int main()
+{
+    int num_amigo;
+    p_amigo = amigo;  /* apuntamos al primer elemento del array */
+
+    /* Ahora imprimimos sus datos */
+    for(num_amigo = 0; num_amigo &lt; ELEMENTOS; num_amigo++)
+    {
+        printf("El amigo %s ", p_amigo-&gt;nombre);
+        printf("%s tiene ", p_amigo-&gt;apellido);
+        printf("%i años ", p_amigo-&gt;edad);
+        printf("y su teléfono es el %s.\n", p_amigo-&gt;telefono);
+
+        /* y ahora saltamos al siguiente elemento */
+        p_amigo++;
+    }
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+En vez de <var>p_amigo = amigo;</var> se podría usar <var>p_amigo = &amp;amigo[0];</var>, es decir, apuntar al primer elemento (elemento 0) del array. La primera forma es más usada, pero la segunda indica más claramente al lector principiante lo que se pretende.
+</p>
+
+<p>
+Ahora veamos el ejemplo anterior de cómo introducir datos en un array de estructuras mediante punteros:
+</p>
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+#define ELEMENTOS 3
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    int edad;
+};
+
+struct estructura_amigo amigo[ELEMENTOS], *p_amigo;
+
+int main()
+{
+    int num_amigo;
+    /* apuntamos al primer elemento */
+    p_amigo = amigo;
+
+    /* Introducimos los datos mediante punteros */
+    for(num_amigo = 0; num_amigo &lt; ELEMENTOS; num_amigo++)
+    {
+        printf("Datos amigo %i\n", num_amigo + 1);
+        printf("Nombre: "); fflush(stdout);
+        fgets(p_amigo-&gt;nombre, sizeof(p_amigo-&gt;nombre), stdin);
+
+        printf("Apellido: "); fflush(stdout);
+        fgets(p_amigo-&gt;apellido, sizeof(p_amigo-&gt;apellido), stdin);
+
+        printf("Edad: "); fflush(stdout);
+        scanf("%i", &p_amigo-&gt;edad);
+        /* vaciamos el buffer de entrada */
+        while(getchar() != '\n');  
+
+        /* saltamos al siguiente elemento */
+        p_amigo++;
+    }
+
+    /* Ahora imprimimos sus datos */
+    p_amigo = amigo;  /* volvemos a apuntar al primer elemento */
+    for(num_amigo = 0; num_amigo &lt; ELEMENTOS; num_amigo++)
+    {
+        printf("El amigo %s ", p_amigo-&gt;nombre);
+        printf("%s tiene ", p_amigo-&gt;apellido);
+        printf("%i años.\n", p_amigo-&gt;edad);
+        p_amigo++;
+    }
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+Es importante no olvidar que al terminar el primer bucle <code>for</code>, el puntero <var>p_amigo</var> apunta al último elemento del array de estructuras. Para mostrar los datos tenemos que hacer que vuelva a apuntar al primer elemento y por eso usamos de nuevo <code>p_amigo = amigo;</code>.
+</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="funciones"></a>
+<h2>Paso de estructuras a funciones</h2>
+
+<p>
+Las estructuras se pueden pasar directamente a una función igual que hacíamos con las variables. Por supuesto, en la definición de la función debemos indicar el tipo de argumento que usamos:
+</p>
+
+<div class="ejemplo">
+<pre>
+int nombre_función(struct nombre_de_la_estructura nombre_de_la_variable_estructura)
+</pre>
+</div>
+
+<p>
+En el ejemplo siguiente se usa una función llamada <em>suma</em> que calcula cuál será la edad 20 años más tarde (simplemente suma 20 a la edad). Esta función toma como argumento la variable estructura <var>arg_amigo</var>. Cuando se ejecuta el programa, llamamos a <var>suma</var> desde <var>main</var> y en esta variable se copia el contenido de la variable <var>amigo</var>.
+</p>
+
+<p>
+Esta función devuelve un valor entero (porque está declarada como <code>int</code>) y el valor que devuelve (mediante <code>return</code>) es la suma.
+</p>
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+struct estructura_amigo {
+    char nombre[30];
+    char apellido[40];
+    int edad;
+};
+
+int suma(struct estructura_amigo *arg_amigo)
+{
+    return arg_amigo-&gt;edad + 20;
+}
+
+int main()
+{
+    struct estructura_amigo amigo = {
+        "Juanjo",
+        "López",
+        "592-0483",
+        30
+    };
+
+    printf("%s tiene ", amigo.apellido);
+    printf("%i años ", amigo.edad);
+    printf("y dentro de 20 años tendrá %i.\n", suma(&amigo));
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Fichero: estructuras_funciones2.c</div>
+</div>
+
+<p>
+Lo primero será indicar a la función <var>suma</var> que lo que va a recibir es un puntero, para eso ponemos el <code>*</code> (asterisco). Segundo, como dentro de la función usamos un puntero a estructura y no una variable estructura, debemos cambiar el operador <code>.</code> por <code>-&gt;</code>. Tercero, dentro de <var>main</var> cuando llamamos a <var>suma</var> debemos pasar la dirección de <var>amigo</var>, no su valor, por lo tanto ponemos <code>&amp;</code> delante de <var>amigo</var>.
+</p>
+
+<p>
+Si usamos punteros a estructuras corremos el riesgo (o tenemos la ventaja, según se mire) de poder cambiar los datos de la estructura de la variable <var>amigo</var> de <var>main</var>.
+</p>
+
+<a name="miembros"></a>
+<h3>Pasar sólo miembros de la estructura</h3>
+
+<p>
+Otra posibilidad es no pasar toda la estructura a la función, sino sólo los miembros que sean necesarios. Los ejemplos anteriores serían más correctos usando esta opción, ya que sólo usamos el miembro <code>edad</code>:
+</p>
+
+<div class="ejemplo">
+<pre>
+int suma(char edad)
+{
+    return edad + 20;
+}
+
+int main()
+{
+    struct estructura_amigo amigo = {
+        "Juanjo",
+        "López",
+        "592-0483",
+        30
+    };
+
+    printf("%s tiene ", amigo.apellido);
+    printf("%i años ", amigo.edad);
+    printf("y dentro de 20 años tendrá %i.\n", suma(amigo.edad));
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>
+Por supuesto, a la función <var>suma</var> hay que indicarle que va a recibir una variable de tipo <code>char</code> (ya que <var>amigo.edad</var> es de tipo <code>char</code>).
+</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="anidadas"></a>
+<h2>Estructuras dentro de estructuras (Anidadas)</h2>
+
+<p>
+Es posible crear estructuras que tengan como miembros otras estructuras. Esto permite organizar mejor los datos. Por ejemplo, una tienda de música quiere hacer un programa para el inventario de discos, cintas y CDs, y también almacenar los datos del proveedor. Una forma menos organizada sería:
+</p>
+
+<div class="ejemplo">
+<pre>
+struct inventario {
+    char titulo[30];
+    char autor[40];
+    int existencias_discos;
+    int existencias_cintas;
+    int existencias_cd;
+    char nombre_proveedor[40];
+    char telefono_proveedor[10];
+    char direccion_proveedor[100];
+};
+</pre>
+</div>
+
+<p>
+Sin embargo, utilizando estructuras anidadas se puede hacer de manera más ordenada:
+</p>
+
+<div class="ejemplo">
+<pre>
+struct estruc_existencias {
+    int discos;
+    int cintas;
+    int cd;
+};
+
+struct estruc_proveedor {
+    char nombre_proveedor[40];
+    char telefono_proveedor[10];
+    char direccion_proveedor[100];
+};
+
+struct estruc_inventario {
+    char titulo[30];
+    char autor[40];
+    struct estruc_existencias existencias;
+    struct estruc_proveedor proveedor;
+} inventario;
+</pre>
+</div>
+
+<p>
+Ahora, para acceder al número de CDs de cierto título usamos:
+</p>
+
+<div class="ejemplo">
+<pre>
+inventario.existencias.cd
+</pre>
+</div>
+
+<p>
+Y para acceder al nombre del proveedor:
+</p>
+
+<div class="ejemplo">
+<pre>
+inventario.proveedor.nombre_proveedor
+</pre>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+</BODY>
+
+<!-- InstanceEnd --></HTML>

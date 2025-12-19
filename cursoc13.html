@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Curso de C - Funciones (Avanzado)</title>
+    <meta name="description" content="Curso de C - Funciones avanzadas y argumentos de main">
+    <meta name="keywords" content="Programación, Curso de C, C, Funciones, main, argumentos">
+    <meta name="author" content="Gorka Urrutia">
+    <meta name="robots" content="noindex, nofollow">
+    <link rel="stylesheet" href="cursoc13.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<!-- Barra de navegación -->
+<p class="barranavegaciontop">
+    <a href="cursoc12.html">[Anterior]</a> 
+    <a href="cursoc14.html">[Siguiente]</a> 
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<!-- Contenido del capítulo -->
+<a name="contenido"></a>
+<h2>Contenido del Capítulo:</h2>
+<ul>
+    <li><a href="#intro">Introducción</a></li>
+    <li><a href="#argumentosmain">Pasar argumentos a un programa</a></li>
+    <li><a href="#ejemplosenviados">Ejemplos enviados</a></li>
+    <li><a href="#seguridad">Seguridad</a></li>
+    <li><a href="#ejercicios">Ejercicios</a></li>
+</ul>
+
+<!-- Introducción -->
+<br><a name="intro"><h2>Introducción</h2></a>
+<p>En este capítulo vamos a profundizar en cómo manejar argumentos en la función <b>main</b> y cómo pasar parámetros a nuestros programas, así como algunas precauciones de seguridad y buenas prácticas.</p>
+
+<!-- Pasar argumentos a un programa -->
+<br><a name="argumentosmain"><h2>Pasar argumentos a un programa</h2></a>
+
+<p>La función <b>main</b> puede recibir parámetros que se pasan desde la línea de comandos. La forma estándar es:</p>
+
+<div class="ejemplo">
+<pre>
+int main(int argc, char *argv[])
+</pre>
+</div>
+
+<p>Explicación:</p>
+<ul>
+    <li><b>argc</b>: número de argumentos pasados al programa, incluido el nombre del programa.</li>
+    <li><b>argv</b>: array de cadenas con los argumentos. <br>
+        - argv[0] = nombre del programa<br>
+        - argv[1] = primer argumento<br>
+        - argv[2] = segundo argumento, etc.
+    </li>
+</ul>
+
+<p>Ejemplo de programa que muestra todos los argumentos:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    for (int i = 0; i &lt; argc; i++)
+        printf("Argumento %i: %s\n", i, argv[i]);
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si ejecutamos:</p>
+<div class="ejemplo">
+<pre>
+c:\programas&gt; argumentos hola amigos
+
+Salida:
+Argumento 0: c:\programas\argumentos.exe
+Argumento 1: hola
+Argumento 2: amigos
+</pre>
+</div>
+
+<p>Si usamos comillas:</p>
+<div class="ejemplo">
+<pre>
+c:\programas&gt; argumentos "hola amigos"
+
+Salida:
+Argumento 0: c:\programas\argumentos.exe
+Argumento 1: hola amigos
+</pre>
+</div>
+
+<p>Esto permite que los argumentos con espacios se consideren como una sola cadena.</p>
+
+<!-- Conversión de argumentos a números -->
+<p>Para convertir argumentos de tipo string a números enteros, podemos usar <b>atoi</b> de <code>stdlib.h</code>:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main(int argc, char *argv[])
+{
+    if(argc &lt; 3) {
+        printf("Error: Debe proporcionar dos números.\n");
+        return 1;
+    }
+
+    int num1 = atoi(argv[1]);
+    int num2 = atoi(argv[2]);
+
+    printf("%d + %d = %d\n", num1, num2, num1 + num2);
+}
+</pre>
+</div>
+
+<!-- Ejemplos enviados -->
+<br><a name="ejemplosenviados"><h2>Ejemplos enviados</h2></a>
+
+<p>Ejemplo sencillo enviado por Angel, que suma dos números pasados como argumentos:</p>
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+
+int main(int argc, char *argv[])
+{
+    int par1 = *argv[1] - '0';
+    int par2 = *argv[2] - '0';
+    printf("%d + %d = %d\n", par1, par2, par1 + par2);
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<!-- Seguridad -->
+<br><a name="seguridad"><h2>Seguridad</h2></a>
+<p>Al manejar argumentos de línea de comandos, es importante:</p>
+<ul>
+    <li>Comprobar que <b>argc</b> tiene el número esperado de parámetros antes de usarlos.</li>
+    <li>Validar los datos recibidos: por ejemplo, que los argumentos que deben ser números realmente lo sean.</li>
+    <li>Evitar accesos a memoria fuera de los límites de los arrays.</li>
+</ul>
+
+<!-- Ejercicios -->
+<br><a name="ejercicios"><h2>Ejercicios</h2></a>
+
+<p><b>Ejercicio 1:</b> Crear un programa que reciba tres números como argumentos y calcule su promedio.</p>
+
+<p><b>Ejercicio 2:</b> Crear un programa que reciba una palabra como argumento y muestre cuántas vocales contiene.</p>
+
+<p><b>Ejercicio 3:</b> Crear un programa que reciba una frase entre comillas como argumento y la imprima palabra por palabra.</p>
+
+<!-- Navegación inferior -->
+<p class="barranavegacionabajo">
+    <a href="cursoc12.html">[Anterior]</a> 
+    <a href="cursoc14.html">[Siguiente]</a> 
+    <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</body>
+</html>

@@ -1,0 +1,389 @@
+<html><!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+<!-- InstanceBeginEditable name="doctitle" -->
+<title>Curso de C - Listas enlazadas simples (I)</title>
+<!-- InstanceEndEditable -->
+<meta name="description" content="Curso de C - Introducción">
+<meta name="keywords" content="Programación, Curso de C, C">
+<meta name="generator" content="Arachnophilia 3.5">
+<meta name="formatter" content="Arachnophilia 3.5">
+<meta name="author" content="Gorka Urrutia">
+<meta name="DC.Creator" content="Gorka Urrutia">
+<meta name="robots" content="noindex, nofollow">
+<link rel="stylesheet" href="cursoc22.css">
+<!-- InstanceBeginEditable name="head" -->
+<!-- InstanceEndEditable -->
+</head>
+
+<body>
+<a name="arriba"></a>
+
+<!-- InstanceBeginEditable name="Titulo" -->
+<h1>Listas enlazadas simples (I)</h1>
+<!-- InstanceEndEditable -->
+
+<p class="barranavegaciontop">
+<!-- InstanceBeginEditable name="BarraNavegacion" -->
+<a href="cursoc21.html">[Anterior]</a>
+<a href="cursoc23.html">[Siguiente]</a>
+<a href="index.html" target="_top">[Contenido]</a>
+<!-- InstanceEndEditable -->
+</p>
+
+<!-- InstanceBeginEditable name="Cuerpo" -->
+
+<h2>Contenido</h2>
+
+<ul>
+<li><a href="#intro" class="enlace">Introducción</a></li>
+<li><a href="#funciona" class="enlace">Cómo funciona una lista</a></li>
+<li><a href="#crear" class="enlace">Ejemplo de una lista simple</a></li>
+<li><a href="#anadir" class="enlace">Añadir nuevos elementos</a></li>
+<li><a href="#mostrar" class="enlace">Mostrar la lista completa</a></li>
+</ul>
+
+<a name="intro"></a>
+<h2>Introducción</h2>
+
+<p>En el capítulo de “Asignación dinámica de memoria” vimos que para ahorrar memoria podíamos reservarla dinámicamente (sobre la marcha). En la mayor parte de los ejemplos que hemos visto hasta ahora reservábamos la memoria que íbamos a usar al comenzar el programa (al definir las variables).</p>
+
+<p>El problema surge a la hora de hacer un programa al estilo de una agenda. No sabemos a priori cuántos nombres vamos a meter en la agenda, así que si usamos un array podemos quedarnos cortos o pasarnos. Si por ejemplo creamos una agenda con un array de mil elementos y usamos sólo 100, estamos desperdiciando memoria. Si creamos una de 100 y necesitamos 200, nos quedamos cortos. La mejor solución son las <b>listas enlazadas</b>.</p>
+
+<p>En una lista enlazada la memoria se toma según se necesita. Cuando queremos añadir un nuevo elemento, reservamos memoria y lo agregamos. Cuando queremos eliminarlo, lo sacamos de la lista y liberamos la memoria.</p>
+
+<p>Las listas enlazadas pueden ser simples, dobles o circulares. En este capítulo y el siguiente veremos solo las listas simples.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="funciona"></a>
+<h2>Cómo funciona una lista</h2>
+
+<p>Para crear una lista necesitamos recordar estructuras y asignación dinámica de memoria. Vamos a desarrollar esto creando una pequeña agenda con nombre y teléfono.</p>
+
+<p>Una lista enlazada simple necesita una estructura con los datos (nombre y teléfono) y un puntero a otra estructura igual. Ese puntero indica dónde está el siguiente elemento de la lista.</p>
+
+<div class="ejemplo"><pre>
+struct _agenda {
+        char nombre[20];
+        char telefono[12];
+        struct _agenda *siguiente;
+};
+</pre>
+<span class="comprobado">Comprobado con DJGPP</span>
+</div>
+
+<p>Podemos representar la estructura así:</p>
+
+<center><img src="listas1.gif" alt="representación de un elemento genérico de la lista"></center>
+
+<p>Ahora añadimos un elemento a la lista, por ejemplo:  
+nombre = "Gorka Urrutia", teléfono = "99 429 31 23".  
+Lo primero es reservar memoria (malloc). Supongamos que se guarda en la posición 3000. El puntero <i>siguiente</i> debe apuntar a NULL porque no hay más elementos.</p>
+
+<center><img src="listas2.gif" alt="representación de un elemento de la lista"></center>
+
+<p>Ahora añadimos otro elemento:  
+nombre="Alberto López", teléfono="99 999 99 99".  
+Suponemos que malloc lo guarda en la posición 3420:</p>
+
+<center><img src="listas3.gif" alt="Lista con dos elementos"></center>
+
+<p>Reservamos memoria, llenamos los datos, ponemos <i>siguiente</i> a NULL y hacemos que el primer elemento apunte al segundo.</p>
+
+<p>Para mostrar la lista, comenzamos por el primer nodo, lo imprimimos y saltamos al siguiente, hasta llegar a NULL.</p>
+
+<p>Siempre debemos tener un puntero al primer nodo. Si se pierde, se pierde toda la lista:</p>
+
+<div class="ejemplo"><pre>
+struct _agenda primero;
+</pre></div>
+
+<p>Añadiendo otro elemento más:</p>
+<center><img src="listas4.gif" alt="Lista con tres elementos"></center>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="crear"></a>
+<h2>Ejemplo de una lista simple</h2>
+
+<p>
+Para estudiar el funcionamiento de una lista simple vamos a usar el programa agenda que hemos comentado arriba. 
+Existen otras formas de implementar una lista simple, pero la que uso en el programa me ha parecido la más sencilla 
+para explicar su funcionamiento. El programa utiliza dos funciones muy importantes:
+</p>
+
+<dl class="texto">
+  <dt>anadir_elemento</dt>
+  <dd>esta función se encarga de añadir nuevos elementos a la lista.</dd>
+
+  <dt>mostrar_lista</dt>
+  <dd>recorre la lista entera y muestra todos sus elementos en la pantalla.</dd>
+</dl>
+
+<p>
+Estas dos funciones se explican en los siguientes apartados. 
+Echa una ojeada al código y pasa al 
+<a href="#anadir">siguiente apartado</a>.
+</p>
+
+<p>
+Para controlar la lista usamos dos punteros, <b>*primero</b> y <b>*ultimo</b>. Como podrás imaginar, 
+<em>primero</em> guarda la posición del primer elemento y <em>ultimo</em> la del último.
+</p>
+
+<div class="ejemplo"><pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+struct _agenda {
+    char nombre[20];
+    char telefono[12];
+    struct _agenda *siguiente;
+};
+
+struct _agenda *primero, *ultimo;
+
+void mostrar_menu() {
+    printf("\n\nMenú:\n=====\n\n");
+    printf("1.- Añadir elementos\n");
+    printf("2.- Borrar elementos\n");
+    printf("3.- Mostrar lista\n");
+    printf("4.- Salir\n\n");
+    printf("Escoge una opción: "); fflush(stdout);
+}
+
+/* Con esta función añadimos un elemento al final de la lista */
+void anadir_elemento() {
+    struct _agenda *nuevo;
+
+    /* Reservamos memoria para el nuevo elemento */
+    nuevo = (struct _agenda *) malloc(sizeof(struct _agenda));
+    if (nuevo == NULL) printf("No hay memoria disponible!\n");
+
+    printf("\nNuevo elemento:\n");
+    printf("Nombre: "); fflush(stdout);
+    gets(nuevo->nombre);
+    printf("Teléfono: "); fflush(stdout);
+    gets(nuevo->telefono);
+
+    /* El campo siguiente va a ser NULL por ser el último elemento */
+    nuevo->siguiente = NULL;
+
+    /* Insertamos el elemento */
+    if (primero == NULL) {
+        printf("Primer elemento\n");
+        primero = nuevo;
+        ultimo = nuevo;
+    }
+    else {
+        ultimo->siguiente = nuevo;
+        ultimo = nuevo;
+    }
+}
+
+void mostrar_lista() {
+    struct _agenda *auxiliar;
+    int i;
+
+    i = 0;
+    auxiliar = primero;
+    printf("\nMostrando la lista completa:\n");
+
+    while (auxiliar != NULL) {
+        printf("Nombre: %s, Telefono: %s\n",
+               auxiliar->nombre, auxiliar->telefono);
+        auxiliar = auxiliar->siguiente;
+        i++;
+    }
+    if (i == 0) printf("\nLa lista está vacía!!\n");
+}
+
+int main() {
+    char opcion;
+
+    primero = NULL;
+    ultimo = NULL;
+
+    do {
+        mostrar_menu();
+        opcion = getch();
+
+        switch (opcion) {
+            case '1': anadir_elemento();
+                      break;
+            case '2': printf("No disponible todavía!\n");
+                      break;
+            case '3': mostrar_lista();
+                      break;
+            case '4': exit(1);
+            default:  printf("Opción no válida\n");
+                      break;
+        }
+    } while (opcion != '4');
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="anadir"></a>
+<h2>Añadir nuevos elementos</h2>
+
+<p>Reproducimos aquí de nuevo el código de la función <i>anadir_elemento</i>.</p>
+
+<p>Lo primero es crear un puntero que apuntará al nuevo elemento que vamos a añadir:</p>
+
+<div class="ejemplo"><pre>
+     struct _agenda *nuevo;
+</pre></div>
+
+<p>
+Una vez creado el puntero, tenemos que reservar un espacio en memoria donde se almacenará el nuevo elemento. 
+Este espacio debe ser del tamaño de la estructura, que lo conocemos usando 
+<b>sizeof(struct _agenda)</b>.  
+Hacemos que el puntero guarde la posición de ese espacio reservado.
+</p>
+
+<p>
+Por supuesto comprobamos el valor del puntero para saber si la operación se ha realizado con éxito. 
+Si no hay memoria suficiente, el puntero tomará el valor <b>NULL</b>.
+</p>
+
+<div class="ejemplo"><pre>
+     /* reservamos memoria para el nuevo elemento */
+     nuevo = (struct _agenda *) malloc(sizeof(struct _agenda));
+     if (nuevo == NULL) printf("No hay memoria disponible!\n");
+</pre></div>
+
+<p>
+El siguiente paso es pedir al usuario del programa los datos.  
+Estos datos se almacenarán directamente en la memoria que hemos reservado gracias al puntero.
+</p>
+
+<div class="ejemplo"><pre>
+     printf("\nNuevo elemento:\n");
+     printf("Nombre: "); fflush(stdout);
+     gets(nuevo->nombre);
+     printf("Teléfono: "); fflush(stdout);
+     gets(nuevo->telefono);
+</pre></div>
+
+<p>
+El último elemento de la lista siempre debe apuntar a <b>NULL</b>;  
+de esta forma sabemos cuál es el último.  
+Como en este ejemplo los elementos siempre se añaden al final, el campo <i>siguiente</i> debe ser NULL.
+</p>
+
+<div class="ejemplo"><pre>
+     /* el campo siguiente va a ser NULL por ser el último elemento */
+     nuevo->siguiente = NULL;
+</pre></div>
+
+<p>
+El último paso es meter el elemento dentro de la lista (hasta ahora solo era un elemento aislado).
+</p>
+
+<p>
+Antes de insertarlo debemos comprobar si ya existía algún elemento.  
+Para ello usamos el puntero <i>primero</i>.  
+Si <i>primero</i> es NULL, la lista está vacía, por lo que el nuevo elemento será a la vez el primero y el último.
+</p>
+
+<div class="ejemplo"><pre>
+     /* situamos el nuevo elemento al final de la lista */
+     /* comprobamos si la lista está vacía */
+     if (primero == NULL) {
+         printf("Primer elemento\n");
+         primero = nuevo;
+         ultimo = nuevo;
+     }
+</pre></div>
+
+<p>
+Si ya existía algún elemento, situamos el nuevo después del último.  
+Primero hacemos que el campo <i>siguiente</i> del actual último apunte al nuevo elemento 
+(<b>ultimo->siguiente = nuevo;</b>).  
+Después convertimos el nuevo elemento en el último (<b>ultimo = nuevo;</b>).
+</p>
+
+<div class="ejemplo"><pre>
+     else {
+          /* el que hasta ahora era el último tiene que apuntar al nuevo */
+          ultimo->siguiente = nuevo;
+          /* hacemos que el nuevo sea ahora el último */
+          ultimo = nuevo;
+     }
+}
+</pre>
+
+<!-- Creado el 22/3/2001 por Gorka Urrutia Landa. http://www.elrincondelc.com -->
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="mostrar"></a>
+<h2>Mostrar la lista completa</h2>
+
+<p>
+Ya tenemos la forma de añadir elementos a una lista; ahora vamos a ver cómo recorrer la lista y mostrar su contenido.
+</p>
+<p>Para recorrer la lista usaremos un puntero auxiliar al que, en un ataque de rabiosa originalidad, llamaremos <i>auxiliar</i>.</p>
+
+<p>
+Para comenzar debemos hacer que <code>auxiliar</code> apunte al primer elemento de la lista 
+(<code>auxiliar = primero</code>).  
+Para recorrer la lista usamos un bucle <code>while</code> y comprobamos el valor de <code>auxiliar</code>.  
+Ya vimos que el campo <i>siguiente</i> del último elemento apuntaba a <b>NULL</b>; por lo tanto, cuando 
+<code>auxiliar == NULL</code> sabremos que hemos llegado al final de la lista.
+</p>
+
+<p>
+En cada vuelta del ciclo mostramos el elemento actual y saltamos al siguiente.  
+El campo <code>siguiente</code> de la estructura contiene la dirección del siguiente nodo.  
+Si hacemos:
+</p>
+
+<p><code>auxiliar = auxiliar-&gt;siguiente;</code></p>
+
+<p>estaremos avanzando al siguiente elemento.</p>
+
+<p>
+Es importante no olvidar este salto, ya que si no lo hacemos no habrá forma de salir del bucle 
+(estaremos siempre atrapados en el primer elemento).
+</p>
+
+<p>
+Como curiosidad, se ha añadido una variable <i>i</i> con la que se cuenta el número de elementos de la lista.  
+Si al final del bucle <code>i == 0</code>, significa que la lista está vacía.
+</p>
+
+<div class="ejemplo"><pre>
+void mostrar_lista() {
+     struct _agenda *auxiliar; /* lo usamos para recorrer la lista */
+     int i;
+
+     i = 0;
+     auxiliar = primero;
+     printf("\nMostrando la lista completa:\n");
+
+     while (auxiliar != NULL) {
+           printf("Nombre: %s, Telefono: %s\n",
+                   auxiliar->nombre, auxiliar->telefono);
+           auxiliar = auxiliar->siguiente;
+           i++;
+     }
+
+     if (i == 0)
+         printf("\nLa lista está vacía!!\n");
+}
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+<a href="cursoc21.html">[Anterior]</a>
+<a href="cursoc23.css">[Siguiente]</a>
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+</body>
+</html>

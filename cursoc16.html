@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Curso de C - Asignación dinámica de memoria</title>
+<meta name="description" content="Curso de C - Asignación dinámica de memoria">
+<meta name="keywords" content="Programación, Curso de C, C, malloc, free, memoria dinámica">
+<meta name="author" content="Gorka Urrutia">
+<link rel="stylesheet" href="cursoc16.css">
+</head>
+<body>
+<a name="arriba"></a>
+
+<p class="barranavegaciontop">
+<a href="cursoc15.html">[Anterior]</a> 
+<a href="cursoc17.html">[Siguiente]</a> 
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<a name="contenido"></a>
+<h2>Contenido</h2>
+<ul>
+<li><a href="#quees" class="enlace">¿Qué es la asignación dinámica?</a></li>
+<li><a href="#malloc" class="enlace">Malloc y free</a></li>
+<li><a href="#ejercicios" class="enlace">Ejercicios</a></li>
+</ul>
+
+<a name="quees"></a>
+<h2>¿Qué es la asignación dinámica?</h2>
+<p>Hasta ahora hemos reservado memoria para variables al inicio del programa, indicando cuánta memoria necesitamos. A veces no sabemos cuánta memoria se necesitará, como en un editor de texto donde el usuario puede escribir cualquier cantidad de caracteres.</p>
+
+<p>La asignación dinámica permite reservar memoria según se va necesitando, optimizando el uso de la memoria disponible.</p>
+
+<p>Es fundamental en estructuras de datos dinámicas, como listas enlazadas, pilas o colas.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="malloc"></a>
+<h2>Malloc y free</h2>
+<p>Las funciones básicas de asignación dinámica son <em>malloc</em> y <em>free</em>.</p>
+
+<p><strong>malloc</strong> (Memory allocate) reserva un bloque de memoria y devuelve un puntero al inicio del bloque:</p>
+
+<div class="ejemplo">
+<pre>
+puntero = (tipo_de_variable *) malloc(n_bytes);
+</pre>
+</div>
+
+<ul>
+<li><strong>puntero</strong>: variable de tipo puntero que apunta al bloque reservado.</li>
+<li><strong>(tipo_de_variable *)</strong>: “molde” que convierte el puntero genérico <code>void *</code> al tipo deseado.</li>
+<li><strong>n_bytes</strong>: número de bytes a reservar.</li>
+</ul>
+
+<p>Siempre debemos comprobar que malloc devuelve un puntero válido:</p>
+<div class="ejemplo">
+<pre>
+if (puntero) {
+    // memoria reservada correctamente
+} else {
+    // no se ha podido reservar memoria
+}
+</pre>
+</div>
+
+<p>Una vez que terminamos de usar la memoria, debemos liberarla con <strong>free</strong>:</p>
+<div class="ejemplo">
+<pre>
+free(puntero);
+</pre>
+</div>
+
+<p>Ejemplo completo:</p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int bytes;
+    char *texto = NULL;
+
+    printf("Cuantos bytes quieres reservar: ");
+    scanf("%i", &bytes);
+
+    texto = (char *) malloc(bytes);
+    if (texto) {
+        printf("Memoria reservada: %i bytes = %i kbytes = %i Mbytes\n",
+               bytes, bytes/1024, bytes/(1024*1024));
+        printf("El bloque comienza en la dirección: %p\n", texto);
+
+        /* Uso de la memoria */
+        texto[0] = 'H';
+        texto[1] = 'i';
+        texto[2] = '\0';
+        printf("Contenido de la memoria: %s\n", texto);
+
+        /* Liberamos la memoria */
+        free(texto);
+        texto = NULL;
+    } else {
+        printf("No se ha podido reservar memoria\n");
+    }
+
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p>Si intentamos reservar demasiada memoria, malloc devuelve NULL:</p>
+<div class="ejemplo">
+<pre>
+Cuantos bytes quieres reservar: 32000000
+No se ha podido reservar memoria
+</pre>
+</div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a name="ejercicios"></a>
+<h2>Ejercicios</h2>
+
+<p><strong><u>Ejercicio:</u></strong> Crea un programa que reserve dinámicamente memoria para almacenar una cadena de texto introducida por el usuario y luego la muestre.</p>
+
+<p><strong>Solución:</strong></p>
+
+<div class="ejemplo">
+<pre>
+#include &lt;stdio.h&gt;
+#include &lt;stdlib.h&gt;
+
+int main() {
+    int n;
+    char *cadena = NULL;
+
+    printf("Cuantos caracteres quieres reservar: ");
+    scanf("%i", &n);
+    getchar(); // limpiar buffer
+
+    cadena = (char *) malloc(n * sizeof(char));
+    if (cadena) {
+        printf("Introduce el texto: ");
+        fgets(cadena, n, stdin);
+        printf("Texto almacenado: %s\n", cadena);
+
+        free(cadena);
+        cadena = NULL;
+    } else {
+        printf("No se pudo reservar memoria\n");
+    }
+    return 0;
+}
+</pre>
+<div class="comprobado">Comprobado con DJGPP</div>
+</div>
+
+<p align="center"><a href="#arriba" class="volver">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+<a href="cursoc15.html">[Anterior]</a> 
+<a href="cursoc17.html">[Siguiente]</a> 
+<a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+</body>
+</html>

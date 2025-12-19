@@ -1,0 +1,194 @@
+/* Fuente y colores base */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root{
+  --bg: #0b0f0f;
+  --bg-2: #0d1117;
+  --fg: #c8fda8;
+  --fg-dim: #7ecf7a;
+  --accent: #00ff88;
+  --danger: #ff3d67;
+  --shadow: rgba(0, 255, 136, 0.15);
+  --grid: rgba(0, 255, 136, 0.06);
+}
+
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  background: radial-gradient(ellipse at top, var(--bg-2) 0%, var(--bg) 60%);
+  color: var(--fg);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: 0.2px;
+}
+
+/* Scanlines sutiles */
+.scanlines::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0%,
+    rgba(0,0,0,0.03) 2px
+  );
+  background-size: 100% 3px;
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+
+/* Header */
+.top-header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 20px;
+  border-bottom: 1px dashed var(--fg-dim);
+  background: linear-gradient(90deg, transparent, var(--grid), transparent);
+}
+.logo, .logo-right{
+  height: 48px;
+  filter: saturate(0) brightness(0.9) contrast(1.2);
+}
+.brand-text{
+  color: var(--fg-dim);
+  text-transform: uppercase;
+  font-size: 14px;
+  opacity: 0.8;
+}
+
+/* Título glitch */
+.glitch{
+  position: relative;
+  font-size: 42px;
+  margin: 24px 0 12px;
+  text-transform: uppercase;
+  text-shadow: 0 0 8px var(--accent), 0 0 2px var(--accent);
+}
+.glitch::before, .glitch::after{
+  content: attr(data-text);
+  position: absolute; left: 0; top: 0;
+}
+.glitch::before{
+  color: #00ffaa;
+  transform: translate(1px, -1px);
+  clip-path: inset(0 0 50% 0);
+  animation: glitch-top 2.5s infinite linear alternate-reverse;
+}
+.glitch::after{
+  color: #5cffd8;
+  transform: translate(-1px, 1px);
+  clip-path: inset(50% 0 0 0);
+  animation: glitch-bot 2.8s infinite linear alternate-reverse;
+}
+@keyframes glitch-top{
+  0%{ transform: translate(1px,-1px); }
+  50%{ transform: translate(2px,-2px); }
+  100%{ transform: translate(0px,-1px); }
+}
+@keyframes glitch-bot{
+  0%{ transform: translate(-1px,1px); }
+  50%{ transform: translate(-2px,2px); }
+  100%{ transform: translate(-1px,0px); }
+}
+
+/* Navegación tipo consola */
+.nav-terminal, .footer-terminal{
+  margin: 10px 0 24px;
+  padding: 12px 16px;
+  background: rgba(0,0,0,0.35);
+  border: 1px solid var(--fg-dim);
+  box-shadow: 0 0 24px var(--shadow) inset;
+}
+.nav-item{
+  color: var(--accent);
+  text-decoration: none;
+  margin-right: 18px;
+}
+.nav-item:hover{ color: #a6ffcf; text-decoration: underline dotted; }
+
+/* Paneles */
+.panel{
+  margin: 18px 0;
+  padding: 18px 20px;
+  border: 1px dashed var(--fg-dim);
+  background:
+    linear-gradient(180deg, rgba(0, 255, 136, 0.05), rgba(0,0,0,0.2)),
+    repeating-linear-gradient(0deg, rgba(0, 255, 136, 0.03), rgba(0, 255, 136, 0.03) 2px, transparent 2px, transparent 4px);
+  backdrop-filter: blur(2px);
+}
+.section-title{
+  font-size: 20px;
+  color: var(--fg);
+  margin: 0 0 12px;
+  text-transform: uppercase;
+  border-left: 4px solid var(--accent);
+  padding-left: 8px;
+}
+
+/* Bloques de código */
+.code-block{
+  background: rgba(8, 14, 12, 0.8);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 18px var(--shadow);
+  margin: 12px 0;
+}
+.code-block pre{
+  overflow-x: auto;
+  padding: 12px 14px;
+  color: #d7ffe2;
+}
+.code-block code{ color: #a7ffbf; }
+
+/* Output */
+.output-block{
+  background: rgba(0,0,0,0.35);
+  border: 1px solid #3cff9f;
+  padding: 10px 12px;
+  color: #b9ffd4;
+}
+
+/* Botón volver */
+.volver a{
+  color: var(--fg-dim);
+  text-decoration: none;
+}
+.volver a:hover{ color: var(--accent); }
+
+/* Compatibilidad con clases existentes del HTML */
+.ejemplo{ /* aplicar estilo de code-block también donde exista .ejemplo */
+  background: rgba(8,14,12,0.8);
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 18px var(--shadow);
+  margin: 12px 0;
+}
+.ejemplo pre{
+  overflow-x: auto;
+  padding: 12px 14px;
+  color: #d7ffe2;
+}
+/* estilo para el texto “Comprobado con DJGPP” */
+.comprobado{
+  margin-top: 6px;
+  color: var(--fg-dim);
+  font-size: 12px;
+}
+/* tablas del documento */
+table{
+  border-collapse: collapse;
+  width: 100%;
+  background: rgba(0,0,0,0.2);
+}
+table[border="1"]{
+  border: 1px dashed var(--fg-dim);
+}
+table td, table th{
+  border: 1px dashed var(--fg-dim);
+  padding: 6px 8px;
+  color: var(--fg);
+}
+a.volver{ /* el HTML usa <a class="volver"> */
+  color: var(--fg-dim);
+  border-bottom: 1px dotted var(--fg-dim);
+}
+a.volver:hover{ color: var(--accent); }

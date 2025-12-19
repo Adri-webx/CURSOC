@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<!-- InstanceBegin template="/Templates/plantilla.dwt" codeOutsideHTMLIsLocked="false" -->
+<head>
+  <!-- InstanceBeginEditable name="doctitle" -->
+  <title>Curso de C - Tipos de datos definidos por el usuario</title>
+  <!-- InstanceEndEditable -->
+
+  <meta charset="UTF-8">
+  <meta name="description" content="Curso de C - Introducción">
+  <meta name="keywords" content="Programación, Curso de C, C">
+  <meta name="author" content="Gorka Urrutia">
+  <meta name="DC.Creator" content="Gorka Urrutia">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="cursoc17.css">
+</head>
+<body>
+<a id="arriba"></a>
+
+
+<p class="barranavegaciontop">
+  <a href="cursoc16.html">[Anterior]</a>
+  <a href="cursoc18.html">[Siguiente]</a>
+  <a href="index.html" target="_top">[Contenido]</a>
+</p>
+
+<a id="contenido"></a>
+<h2>Contenido</h2>
+<ul>
+  <li><a href="#typedef" class="enlace">Typedef</a>
+    <ul>
+      <li><a href="#punteros" class="enlace">Punteros</a></li>
+      <li><a href="#arrays" class="enlace">Arrays</a></li>
+      <li><a href="#estructuras" class="enlace">Estructuras</a></li>
+    </ul>
+  </li>
+  <li><a href="#ejercicios" class="enlace">Ejercicios</a></li>
+</ul>
+
+<a id="typedef"></a>
+<h2>Typedef</h2>
+<p>Ya conocemos los tipos de datos que nos ofrece C: char, int, float, double con sus variantes unsigned, arrays y punteros. Además tenemos las estructuras. Pero existe una forma de dar nombre a los tipos ya establecidos y a sus posibles variaciones: usando <em>typedef</em>. Con typedef podemos crear nombres para los tipos de datos ya existentes, ya sea por capricho o para mejorar la legibilidad o la portabilidad del programa.</p>
+
+<p>Por ejemplo, hay muchos programas que definen muchas variables del tipo <em>unsigned char</em>. Imaginemos un hipotético programa que dibuja una gráfica:</p>
+
+<div class="ejemplo"><pre>
+unsigned char x0, y0;  /* Coordenadas del punto origen */
+unsigned char x1, y1;  /* Coordenadas del punto final */
+unsigned char x, y;    /* Coordenadas de un punto genérico */
+int F;                 /* valor de la función en el punto (x,y) */
+int i;                 /* contador para los bucles */
+</pre></div>
+
+<p>Para definir nuestros propios tipos de datos debemos usar typedef de la siguiente forma:</p>
+<div class="ejemplo"><pre>
+typedef tipo_de_variable nombre_nuevo;
+</pre></div>
+
+<p>En nuestro ejemplo podríamos hacer:</p>
+<div class="ejemplo"><pre>
+typedef unsigned char COORD;
+typedef int CONTADOR;
+typedef int VALOR;
+</pre></div>
+
+<p>y ahora quedarían:</p>
+<div class="ejemplo"><pre>
+COORD x0, y0;  /* punto origen */
+COORD x1, y1;  /* punto final */
+COORD x, y;    /* punto genérico */
+VALOR F;       /* valor de la función en el punto (x,y) */
+CONTADOR i;
+</pre></div>
+
+<p>Realmente <b>no estamos creando nuevos tipos de datos</b>, lo que estamos haciendo es <b>darles un nombre más cómodo para trabajar y con sentido para nosotros</b>.</p>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a id="punteros"></a>
+<h2 class="titulo2">Punteros</h2>
+<p>También podemos definir tipos de punteros:</p>
+<div class="ejemplo"><pre>
+int *p, *q;
+</pre></div>
+
+<p>Podemos convertirlo en:</p>
+<div class="ejemplo"><pre>
+typedef int *ENTERO;
+ENTERO p, q;
+</pre></div>
+
+<p>Aquí <var>p, q</var> son punteros aunque no lleven el operador '*', puesto que ya lo lleva <var>ENTERO</var> incorporado.</p>
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a id="arrays"></a>
+<h2 class="titulo2">Arrays</h2>
+<p>También podemos declarar tipos array:</p>
+<div class="ejemplo"><pre>
+typedef char STRING[255];
+STRING nombre;
+</pre></div>
+<p>donde nombre es realmente <var>char nombre[255];</var>.</p>
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<a id="estructuras"></a>
+<h2 class="titulo2">Estructuras</h2>
+<p>También podemos definir tipos de estructuras. Antes, sin typedef:</p>
+<div class="ejemplo"><pre>
+struct _complejo {
+    double real;
+    double imaginario;
+};
+struct _complejo numero;
+</pre></div>
+
+<p>Con typedef:</p>
+<div class="ejemplo"><pre>
+typedef struct {
+    double real;
+    double imaginario;
+} COMPLEJO;
+COMPLEJO numero;
+</pre></div>
+
+<p class="volver"><a href="#arriba">[Arriba]</a></p>
+
+<p class="barranavegacionabajo">
+  <a href="cursoc16.html">[Anterior]</a>
+  <a href="cursoc18.html">[Siguiente]</a>
+  <a href="index.html" target="_top">[Contenido]</a>
+</p>
+</body>
+<!-- InstanceEnd -->
+</html>

@@ -1,0 +1,233 @@
+/* ===============================
+   FUENTE Y PALETA BASE
+================================ */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root{
+  --bg: #060909;
+  --bg-2: #0d1117;
+  --fg: #caffb8;
+  --fg-dim: #89d88b;
+  --accent: #00ff88;
+  --accent-2: #2aff9a;
+  --danger: #ff4c6d;
+  --shadow: rgba(0, 255, 136, 0.18);
+  --grid: rgba(0, 255, 136, 0.05);
+}
+
+/* ===============================
+   RESET Y GENERALES
+================================ */
+*{ box-sizing: border-box; }
+
+html, body{
+  height: 100%;
+  margin: 0;
+  background: radial-gradient(circle at top, var(--bg-2) 0%, var(--bg) 75%);
+  color: var(--fg);
+  font-family: 'Share Tech Mono', monospace;
+  letter-spacing: .8px;
+}
+
+/* Scrollbar personalizada (estilo terminal) */
+::-webkit-scrollbar{
+  width: 10px;
+}
+::-webkit-scrollbar-track{
+  background: #0c1313;
+}
+::-webkit-scrollbar-thumb{
+  background: var(--accent);
+  border-radius: 5px;
+}
+::-webkit-scrollbar-thumb:hover{
+  background: var(--accent-2);
+}
+
+/* ===============================
+   EFECTO SCANLINES CRT
+================================ */
+.scanlines::before{
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.02),
+    rgba(255,255,255,0.02) 2px,
+    rgba(0,0,0,0.08) 3px
+  );
+  mix-blend-mode: overlay;
+}
+
+/* Grid animado leve */
+body::after{
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: 
+     linear-gradient(var(--grid) 1px, transparent 1px),
+     linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 35px 35px;
+  animation: gridMove 18s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes gridMove {
+  0% { transform: translateY(0); }
+  100% { transform: translateY(35px); }
+}
+
+/* ===============================
+   ENCABEZADOS
+================================ */
+h1, h2, h3{
+  text-transform: uppercase;
+  margin-top: 30px;
+  padding-bottom: 8px;
+  border-bottom: 2px dotted var(--fg-dim);
+  text-shadow: 0 0 8px var(--accent), 0 0 14px var(--accent-2);
+}
+
+h1{ font-size: 34px; letter-spacing: 2px; }
+h2{ font-size: 26px; }
+h3{ font-size: 20px; }
+
+/* ===============================
+   PÁRRAFOS
+================================ */
+p{
+  padding: 12px 16px;
+  margin: 14px 0;
+  background: rgba(0,0,0,0.25);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+  box-shadow: 0 0 14px var(--shadow);
+  backdrop-filter: blur(2px);
+}
+
+/* ===============================
+   LISTAS
+================================ */
+ul{
+  padding-left: 25px;
+  list-style: square;
+}
+ul li{
+  margin-bottom: 6px;
+}
+ul a{
+  color: var(--accent);
+}
+ul a:hover{
+  color: #d4ffe6;
+  text-shadow: 0 0 6px var(--accent);
+}
+
+/* ===============================
+   ENLACES GENERALES
+================================ */
+a{
+  color: var(--accent);
+  text-decoration: none;
+  transition: 0.2s;
+}
+a:hover{
+  color: var(--accent-2);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+/* ===============================
+   BLOQUES DE CÓDIGO
+================================ */
+.ejemplo{
+  background: rgba(3, 7, 6, 0.88);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  margin: 18px 0;
+  padding: 0;
+  box-shadow: 0 0 24px var(--shadow);
+}
+
+.ejemplo pre{
+  margin: 0;
+  padding: 16px 20px;
+  overflow-x: auto;
+  color: #dfffe4;
+  font-size: 15px;
+  line-height: 1.4;
+}
+
+/* PRE independiente */
+pre{
+  background: rgba(3, 7, 6, 0.85);
+  border: 1px dashed var(--accent);
+  padding: 14px;
+  border-radius: 4px;
+  overflow-x: auto;
+}
+
+/* ===============================
+   TABLAS DE PORTADA Y TABLAS INTERNAS
+================================ */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 10px;
+}
+
+table td{
+  padding: 0;
+}
+
+table img{
+  width: 100%;
+  filter: brightness(0.92) contrast(1.2);
+}
+
+/* Tablas internas antiguas */
+table[border="1"]{
+  border: 1px dashed var(--fg-dim);
+}
+table[border="1"] td,
+table[border="1"] th{
+  border: 1px dashed var(--fg-dim);
+  padding: 8px 12px;
+  color: var(--fg);
+  background: rgba(0,0,0,0.35);
+}
+
+/* ===============================
+   NAVEGACIÓN SUPERIOR E INFERIOR
+================================ */
+.barranavegaciontop a,
+.barranavegacionabajo a{
+  color: var(--fg-dim);
+  margin-right: 14px;
+  border-bottom: 1px dotted var(--fg-dim);
+}
+.barranavegaciontop a:hover,
+.barranavegacionabajo a:hover{
+  color: var(--accent);
+}
+
+/* ===============================
+   BOTÓN VOLVER
+================================ */
+.volver a{
+  color: var(--fg-dim);
+  border-bottom: 1px dotted var(--fg-dim);
+}
+.volver a:hover{
+  color: var(--accent);
+}
+
+/* ===============================
+   NOTA "COMPROBADO"
+================================ */
+.comprobado{
+  font-size: 12px;
+  color: var(--fg-dim);
+  margin-top: 5px;
+}

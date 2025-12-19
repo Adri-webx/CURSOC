@@ -1,0 +1,206 @@
+/* ============================
+   FUENTE Y PALETA PRINCIPAL
+   ============================ */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+:root{
+  --bg: #050708;
+  --bg-2: #0b0f12;
+  --fg: #c8fda8;
+  --fg-dim: #7ecf7a;
+  --accent: #00ff88;
+  --accent-strong: #00ffcc;
+  --danger: #ff3d67;
+  --shadow: rgba(0,255,150,0.25);
+}
+
+/* =============== RESET =============== */
+*{
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body{
+  height: 100%;
+  background: radial-gradient(circle at top, var(--bg-2), var(--bg));
+  color: var(--fg);
+  font-family: "Share Tech Mono", monospace;
+  letter-spacing: 0.8px;
+  overflow-x: hidden;
+}
+
+/* ==============================
+   EFECTO SCANLINES CRT
+   ============================== */
+body::before{
+  content:"";
+  position: fixed;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    rgba(255,255,255,0.03) 0px,
+    rgba(0,0,0,0.18) 2px
+  );
+  mix-blend-mode: overlay;
+  pointer-events: none;
+  z-index: 9999;
+}
+
+/* ==============================
+   CABECERA
+   ============================== */
+table{
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 20px;
+}
+table img{
+  filter: drop-shadow(0 0 10px var(--accent));
+  max-height: 90px;
+}
+
+/* ==============================
+   ENCABEZADOS
+   ============================== */
+h1, h2, h3{
+  text-transform: uppercase;
+  padding-bottom: 6px;
+  margin-top: 30px;
+  border-bottom: 1px dashed var(--fg-dim);
+  text-shadow: 0 0 10px var(--accent);
+}
+
+h1{ font-size: 34px; }
+h2{ font-size: 26px; color: var(--accent-strong); }
+h3{ font-size: 20px; }
+
+/* ==============================
+   PÁRRAFOS
+   ============================== */
+p{
+  margin: 14px 0;
+  padding: 12px 18px;
+  background: rgba(0,0,0,0.23);
+  border-left: 3px solid var(--accent);
+  box-shadow: 0 0 12px rgba(0,255,140,0.08);
+  line-height: 1.55;
+}
+
+/* ==============================
+   ENLACES
+   ============================== */
+a{
+  color: var(--accent);
+  text-decoration: none;
+}
+a:hover{
+  color: #afffdb;
+  text-shadow: 0 0 10px var(--accent);
+}
+
+/* ==============================
+   BLOQUES DE EJEMPLOS
+   ============================== */
+.ejemplo{
+  background: rgba(0,0,0,0.45);
+  border: 1px solid var(--accent);
+  margin: 18px 0;
+  box-shadow: 0 0 25px var(--shadow);
+}
+
+.ejemplo pre{
+  margin: 0;
+  padding: 16px 22px;
+  overflow-x: auto;
+  color: #d7ffe2;
+  font-size: 15px;
+}
+
+/* ==============================
+   PRE SUELTO
+   ============================== */
+pre{
+  background: rgba(0,0,0,0.35);
+  border: 1px dashed var(--accent);
+  padding: 16px;
+  overflow-x: auto;
+  margin: 15px 0;
+}
+
+/* ==============================
+   LISTAS
+   ============================== */
+ul{
+  margin-top: 10px;
+  padding-left: 25px;
+  list-style: square;
+}
+ul a{
+  color: var(--accent);
+}
+ul a:hover{
+  color: #afffdb;
+  text-shadow: 0 0 6px var(--accent);
+}
+
+/* ==============================
+   TABLAS
+   ============================== */
+table[border="0"], table[border="1"]{
+  border: 1px dashed var(--fg-dim);
+  margin: 15px 0;
+}
+table[border="0"] td, table[border="1"] td,
+table[border="0"] th, table[border="1"] th{
+  border: 1px dashed var(--fg-dim);
+  padding: 8px 10px;
+  color: var(--fg);
+}
+
+/* ==============================
+   BARRA DE NAVEGACIÓN TOPE/PIE
+   ============================== */
+.barranavegaciontop,
+.barranavegacionabajo{
+  margin: 15px 0;
+  padding: 10px;
+}
+
+.barranavegaciontop a,
+.barranavegacionabajo a{
+  margin-right: 12px;
+  color: var(--fg-dim);
+  border-bottom: 1px dotted var(--fg-dim);
+}
+.barranavegaciontop a:hover,
+.barranavegacionabajo a:hover{
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+/* ==============================
+   BOTÓN VOLVER
+   ============================== */
+.volver{
+  text-align: center;
+  margin: 20px 0;
+}
+
+.volver a{
+  color: var(--fg-dim);
+}
+.volver a:hover{
+  color: var(--accent);
+  text-shadow: 0 0 8px var(--accent);
+}
+
+/* ==============================
+   MARCA COMPROBADO
+   ============================== */
+.comprobado{
+  font-size: 12px;
+  margin-top: 6px;
+  color: var(--fg-dim);
+  opacity: 0.85;
+}
